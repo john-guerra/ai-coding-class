@@ -142,23 +142,47 @@ This is a different skill. You need to get good at:
 
 # Installation & Setup
 
-> Three ways to start using Claude Code
+> Install the CLI, sign in, start a session
 
 <!-- vertical -->
 
-## Installation Options
+## Native Install (Recommended)
+
+<!-- .slide: class="dense" -->
+
+```bash
+# macOS, Linux, WSL
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+```powershell
+# Windows PowerShell (prompt shows PS C:\)
+irm https://claude.ai/install.ps1 | iex
+```
+
+<pre><code class="language-bat" style="white-space: pre-wrap;">:: Windows CMD (prompt shows C:\ without PS)
+curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</code></pre>
+
+No Node.js needed. Auto-updates in the background. Native Windows: install [Git for Windows](https://git-scm.com/downloads/win) so Claude can use Bash.
+
+<small>Docs: [code.claude.com/docs/en/quickstart](https://code.claude.com/docs/en/quickstart)</small>
+
+<!-- vertical -->
+
+## Other Install Paths & Surfaces
 
 <!-- .slide: class="dense" -->
 
 | Method | How |
 | --- | --- |
-| **Native Install** (recommended) | `curl -fsSL https://claude.ai/install.sh \ | bash` |
-| **VS Code Extension** | Search "Claude Code" in Extensions marketplace |
+| **Homebrew** | `brew install --cask claude-code` (no auto-update: `brew upgrade claude-code`) |
+| **WinGet** | `winget install Anthropic.ClaudeCode` (no auto-update: `winget upgrade Anthropic.ClaudeCode`) |
+| **VS Code / JetBrains** | Search "Claude Code" in the extensions marketplace |
 | **Desktop App** | Download from [claude.ai/download](https://claude.ai/download) |
 
-All three use the same engine. Native install auto-updates in the background.
+All use the same engine. Needs a Pro, Max, Team, Enterprise, or Console account (the free plan doesn't include Claude Code).
 
-Docs: [code.claude.com/docs](https://code.claude.com/docs/en/quickstart)
+<small>npm still works (`npm install -g @anthropic-ai/claude-code`, Node 22+) but is no longer the default. See [advanced setup](https://code.claude.com/docs/en/setup).</small>
 
 <!-- vertical -->
 
@@ -173,10 +197,10 @@ claude
 
 What happens:
 
-1. Claude Code scans your project structure
+1. First run only: log in through your browser (credentials are saved)
 2. Reads any `CLAUDE.md` files it finds
 3. Presents a prompt -- you type your task
-4. It begins the agentic loop
+4. It begins the agentic loop, reading project files as needed
 
 <!-- vertical -->
 
@@ -199,14 +223,12 @@ Try something simple:
 For today's lab, make sure you have:
 
 ```bash
-# Verify Node.js 18+
-node --version
+# Install Claude Code (Windows: see the PowerShell/CMD commands above)
+curl -fsSL https://claude.ai/install.sh | bash
 
-# Install Claude Code
-npm install -g @anthropic-ai/claude-code
-
-# Verify installation
-claude --version
+# Open a NEW terminal, then verify
+claude --version   # prints e.g. "2.1.x (Claude Code)"
+claude doctor      # install + settings health check
 
 # Navigate to your project
 cd ~/your-p3-repo
@@ -794,12 +816,17 @@ You'll see a thinking indicator while it works through the problem.
 ## Step 1: Install Claude Code
 
 ```bash
-# Install
+# Install (macOS, Linux, WSL)
 curl -fsSL https://claude.ai/install.sh | bash
 
-# Verify
+# Windows PowerShell
+irm https://claude.ai/install.ps1 | iex
+
+# Verify (in a new terminal)
 claude --version
 ```
+
+`claude` not found? The install directory isn't on your PATH yet: see [Troubleshoot installation](https://code.claude.com/docs/en/troubleshoot-install).
 
 If you already have it installed, update to the latest version:
 

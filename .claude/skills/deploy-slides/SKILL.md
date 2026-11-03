@@ -33,6 +33,10 @@ Check that the build succeeded:
 
 1. Confirm `slides/dist/` exists and is non-empty
 2. List lecture folders in `dist/` and compare against source folders in `slides/` (folders matching `[0-9]*` or `[TW][0-9]*`)
+   Run it in bash, from `slides/`: zsh aborts the whole command when `[TW][0-9]*/` matches nothing.
+   ```bash
+   bash -c 'shopt -s nullglob; n=0; for d in [0-9]*/ [TW][0-9]*/; do d=${d%/}; n=$((n+1)); [ -f "dist/$d/index.html" ] || echo "MISSING: $d"; done; echo "sources checked: $n"'
+   ```
 3. Report any source lectures missing from the build output
 4. If any lectures are missing, **stop and report** — do not deploy
 

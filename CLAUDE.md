@@ -59,7 +59,8 @@ aiCoding_Course/
 ├── slides/                        # Lecture slides (reveal-md)
 │   ├── 01_Introduction/          # Week 1 slides
 │   ├── 02_LLMs_fundamentals/     # Week 2 slides
-│   ├── css/style.css             # Custom branding (Northeastern red)
+│   ├── workshop/session1-4/      # 8h workshop decks (built + deployed with lectures)
+│   ├── css/style.css             # Ink & Ochre tokens + chrome
 │   ├── reveal-md.json            # Reveal.js configuration
 │   ├── dist/                     # Compiled HTML output
 │   └── package.json              # reveal-md config

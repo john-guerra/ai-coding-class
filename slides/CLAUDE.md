@@ -64,3 +64,10 @@ table still misbehaves, use a plain HTML `<table>` instead — it always renders
 and still picks up the design-system table styling. (Note: markdown tables also
 do **not** parse inside a raw HTML block like `<div class="split-text">` — use
 an HTML `<table>` there.)
+
+## Long one-line commands
+
+A long single-line command gets cut off at the right edge of a code block. A `<!-- .element -->`
+style after a fence lands on `<pre>`, but `<code>` keeps `white-space: pre`. Use raw HTML instead:
+`<pre><code class="language-bat" style="white-space: pre-wrap;">…</code></pre>` (escape `&` as `&amp;`).
+Wrapping is visual only, so copy-paste still gives one line.

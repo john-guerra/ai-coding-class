@@ -17,7 +17,7 @@
 | Resource | Description |
 |----------|-------------|
 | [Syllabus](course/syllabus.md) | Policies, grading, academic integrity |
-| [Schedule](course/schedule.md) | 15-week + finals schedule with deliverables |
+| [Schedule](course/schedule.md) | 14-week + finals schedule with deliverables |
 | [Readings](course/readings.md) | Required readings by week |
 | [Course Memory](course/COURSE_MEMORY.md) | Complete master reference (1700+ lines) |
 

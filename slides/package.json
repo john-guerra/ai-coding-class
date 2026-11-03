@@ -1,7 +1,7 @@
 {
   "name": "ai-coding-fall2026-slides",
   "version": "1.0.0",
-  "description": "Slides for CS 7180: Vibe Coding - AI-Assisted Software Engineering",
+  "description": "Slides for CS 6983: Vibe Coding - AI-Assisted Software Engineering",
   "main": "index.js",
   "scripts": {
     "test": "npx playwright test",

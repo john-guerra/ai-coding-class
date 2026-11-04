@@ -332,90 +332,77 @@ The Claude Agent SDK lets you **build your own agents** programmatically.
 
 ## The query() Function
 
-The core of the SDK -- send a task, get an autonomous agent response.
+<!-- .slide: class="dense" -->
+
+Send a task, stream the agent's messages as it works:
 
 ```python
-from claude_agent_sdk import Agent
+from claude_agent_sdk import query, ClaudeAgentOptions
 
-agent = Agent(
-    model="claude-sonnet-4-20250514",
-    tools=[read_file, write_file, run_tests],
-    system_prompt="You are a code review agent."
-)
-
-result = agent.query(
-    "Review the pull request in /tmp/pr-diff.patch "
-    "and suggest improvements."
-)
-
-print(result.response)
+async def main():
+    async for message in query(
+        prompt="Review utils.py for bugs and fix them.",
+        options=ClaudeAgentOptions(
+            allowed_tools=["Read", "Edit", "Glob"],
+            permission_mode="acceptEdits")):
+        print(message)
 ```
 
-The agent autonomously decides which tools to call, in what order, and when to stop.
+The agent decides which tools to call, in what order, and when to stop.
 
 <!-- vertical -->
 
 ## Built-in Tools
 
-The SDK provides tools out of the box:
+The SDK gives you **the same tools as Claude Code**: `Read`, `Edit`, `Write`, `Glob`, `Grep`, `Bash`, `WebSearch`, `WebFetch`, ...
 
-```python
-from claude_agent_sdk.tools import (
-    computer,      # Desktop automation
-    text_editor,   # File reading and editing
-    bash,          # Shell command execution
-)
+| Option | Effect |
+| --- | --- |
+| `allowed_tools=["Read", "Grep"]` | **Auto-approves** these; other tools still exist |
+| `disallowed_tools=["Bash"]` | **Removes** Bash from the request entirely |
+| `permission_mode=...` | Decides calls that aren't pre-approved |
 
-agent = Agent(
-    model="claude-sonnet-4-20250514",
-    tools=[computer, text_editor, bash],
-)
-```
-
-You can also define **custom tools** with standard function signatures and docstrings. The SDK converts them to Claude's tool-use format automatically.
+Custom tools come from your own tool definitions (an in-process MCP server), not hooks.
 
 <!-- vertical -->
 
 ## Hooks for Control
 
-Hooks let you **intercept** the agentic loop at key points:
+Hooks **intercept** the agentic loop at events like `PreToolUse` and `PostToolUse`:
 
 ```python
-def pre_tool_use(tool_name, tool_input):
-    """Called before every tool invocation."""
-    if tool_name == "bash" and "rm -rf" in tool_input:
-        raise PermissionError("Destructive command blocked")
-    return tool_input  # Allow it
+from claude_agent_sdk import ClaudeAgentOptions, HookMatcher
 
-def post_tool_use(tool_name, tool_output):
-    """Called after every tool invocation."""
-    log(f"Tool {tool_name} returned {len(tool_output)} chars")
-    return tool_output
+async def protect_env(input_data, tool_use_id, context):
+    path = input_data["tool_input"].get("file_path", "")
+    if path.endswith(".env"):
+        return {"hookSpecificOutput": {
+            "hookEventName": input_data["hook_event_name"],
+            "permissionDecision": "deny",
+            "permissionDecisionReason": "Cannot modify .env files"}}
+    return {}  # allow
 
-agent = Agent(
-    hooks={"pre_tool_use": pre_tool_use,
-           "post_tool_use": post_tool_use}
-)
+options = ClaudeAgentOptions(hooks={
+    "PreToolUse": [HookMatcher(matcher="Write|Edit", hooks=[protect_env])]})
 ```
 
 Hooks give you **guardrails without giving up autonomy**.
 
 <!-- vertical -->
 
-## Permissions with --allowedTools
+## Least Privilege for Agents
 
-Scope what an agent can do:
+`allowed_tools` **pre-approves**; it does not restrict.
 
 ```python
-agent = Agent(
-    model="claude-sonnet-4-20250514",
-    allowed_tools=["text_editor", "bash(npm test)"],
-    # Can read/edit files and run tests
-    # Cannot run arbitrary bash, make network calls, etc.
+options = ClaudeAgentOptions(
+    allowed_tools=["Read", "Grep", "Bash(npm test)"],  # no prompt needed
+    disallowed_tools=["WebFetch"],     # tool removed entirely
+    permission_mode="dontAsk",         # anything else is denied
 )
 ```
 
-**Principle of least privilege:** Give the agent only the tools it needs for its specific task.
+**Principle of least privilege:** pre-approve only what the task needs; remove or deny the rest.
 
 ---
 
@@ -485,8 +472,8 @@ Agents are powerful because they are autonomous. But autonomy means:
 | Strategy | Implementation | Protection Level |
 | ---------- | --------------- | ----------------- |
 | **Container isolation** | Docker, VM | Full -- agent cannot affect host system |
-| **Tool allowlists** | `allowed_tools=["read", "grep"]` | Medium -- limits what agent can do |
-| **Hooks** | `pre_tool_use` validation | Medium -- block specific actions |
+| **Tool restrictions** | `disallowed_tools=["Bash"]`, `dontAsk` mode | Medium -- limits what agent can do |
+| **Hooks** | `PreToolUse` validation | Medium -- block specific actions |
 | **Network isolation** | No outbound network | High -- prevents data exfiltration |
 | **Time/token limits** | Max iterations, token budget | Medium -- prevents runaway agents |
 | **Human-in-the-loop** | Approval for destructive actions | High -- human reviews critical steps |
@@ -538,7 +525,7 @@ Build an agent that classifies input as "bug report," "feature request," or "que
 
 ## Due This Week
 
-**Weekly Quiz 13** -- Agent Architectures & SDK concepts
+**Week 12 Quiz** (pre-class) -- Agent Architectures & SDK concepts
 
 **P3 Sprint 3** -- continue your pair project
 
@@ -578,6 +565,8 @@ Build an agent that classifies input as "bug report," "feature request," or "que
 | Claude Agent SDK Overview | [platform.claude.com/docs/en/agent-sdk/overview](https://platform.claude.com/docs/en/agent-sdk/overview) |
 | Claude Agent SDK Quick Start | [platform.claude.com/docs/en/agent-sdk/quickstart](https://platform.claude.com/docs/en/agent-sdk/quickstart) |
 | Tool Use (Function Calling) | [platform.claude.com/docs/en/build-with-claude/tool-use/overview](https://platform.claude.com/docs/en/build-with-claude/tool-use/overview) |
+| Agent SDK Permissions | [code.claude.com/docs/en/agent-sdk/permissions](https://code.claude.com/docs/en/agent-sdk/permissions) |
+| Agent SDK Hooks | [code.claude.com/docs/en/agent-sdk/hooks](https://code.claude.com/docs/en/agent-sdk/hooks) |
 
 <!-- vertical -->
 

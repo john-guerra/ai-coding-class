@@ -343,6 +343,8 @@ All URLs have been verified as of January 2026.
 | Claude Agent SDK Overview | Official SDK documentation | https://platform.claude.com/docs/en/agent-sdk/overview |
 | Claude Agent SDK — Quick Start | Getting started with the Agent SDK | https://platform.claude.com/docs/en/agent-sdk/quickstart |
 | Tool Use (Function Calling) | How agents use tools | https://platform.claude.com/docs/en/build-with-claude/tool-use/overview |
+| Claude Agent SDK — Permissions | allowed_tools vs. disallowed_tools, permission modes | https://code.claude.com/docs/en/agent-sdk/permissions |
+| Claude Agent SDK — Hooks | PreToolUse / PostToolUse: block, log, or transform tool calls | https://code.claude.com/docs/en/agent-sdk/hooks |
 
 ### 📖 Recommended
 

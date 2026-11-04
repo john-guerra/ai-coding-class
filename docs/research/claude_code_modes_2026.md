@@ -59,7 +59,7 @@ actions require a human "yes"**, not as a single autonomy dial.
 | **"YOLO" / bypass** | Auto-approve nearly everything | Sandboxes/CI only; never on high-stakes infra |
 
 Guidance taught in the course: **"Start restrictive, widen as trust builds."** Pair a wide leash
-with **sandboxing** (`claude --sandbox`; OS-level isolation) so autonomy ≠ unbounded blast radius.
+with **sandboxing** (`/sandbox` or `sandbox.enabled` in settings; OS-level isolation of Bash commands, off by default; there is no `--sandbox` CLI flag) so autonomy ≠ unbounded blast radius.
 
 **Plan mode is the highest-leverage habit for pros** — it separates the *what* (human-owned) from
 the *how* (agent-owned) and gives a review checkpoint before any file changes.

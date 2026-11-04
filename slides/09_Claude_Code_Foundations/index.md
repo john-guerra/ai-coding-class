@@ -60,11 +60,11 @@ revealOptions:
 
 ## This Week: The Transition
 
-- **P2 is due** -- your pair project wraps up
+- **P2 wraps up** -- due **Thu, Nov 12**: finish strong
 - **P3 pair formation** -- form your pairs this week
 - **New tool, new mental model** -- Claude Code is fundamentally different from IDE chat
 
-P2 taught you pair workflow and IDE AI. P3 will push you into production-scale development with agentic tools.
+P2 is teaching you pair workflow and IDE AI. P3 will push you into production-scale development with agentic tools.
 
 ---
 
@@ -478,15 +478,25 @@ Allow read-only tools first. Add write tools after you're comfortable reviewing 
 
 ## Sandboxing
 
-For maximum safety, run Claude Code inside a container:
+<!-- .slide: class="dense" -->
 
-```bash
-# Docker sandbox
-docker run -v $(pwd):/workspace -it claude-code-sandbox
+**Built-in Bash sandbox** (off by default): the OS limits which files and network domains Claude's shell commands can reach.
 
-# Or use the built-in sandbox flag
-claude --sandbox
+```text
+> /sandbox        # turn it on inside a session
 ```
+
+Or set `"sandbox": { "enabled": true }` in `~/.claude/settings.json`. Covers Bash commands only; file tools, MCP servers and hooks run outside it. macOS, Linux, WSL2.
+
+**Dev container**: every command Claude runs executes inside the container.
+
+```json
+{ "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {} } }
+```
+
+<small>Docs: [sandboxing](https://code.claude.com/docs/en/sandboxing) · [dev containers](https://code.claude.com/docs/en/devcontainer)</small>
 
 <!-- vertical -->
 
@@ -494,7 +504,7 @@ claude --sandbox
 
 - Claude Code has full Bash access -- it can `rm -rf`, install packages, make network calls
 - A sandbox limits the blast radius of mistakes
-- Required for YOLO mode in production environments
+- Skipping permission prompts (`--dangerously-skip-permissions`) belongs inside a non-root dev container, and even there a malicious project can still exfiltrate what's in the container
 
 **Best practice:** Use sandboxing for unfamiliar codebases and during learning.
 
@@ -837,6 +847,8 @@ claude update
 
 ## Step 2: Initialize Your P3 Repo
 
+<!-- .slide: class="dense" -->
+
 ```bash
 cd ~/your-p3-repo
 claude
@@ -897,9 +909,9 @@ This is the workflow you'll use daily in P3.
 
 <!-- vertical -->
 
-## Due This Week
+## Due Soon
 
-**Project 2** -- due at the beginning of this week (should already be submitted)
+**Project 2** -- due **Thursday, November 12** (next week)
 
 **Weekly Quiz 10** -- Claude Code Foundations concepts
 

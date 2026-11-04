@@ -518,7 +518,7 @@ The plan is a **document you can edit** — not a message to accept or reject.
 - A review checkpoint *before* any file changes
 - Highest-leverage habit for unfamiliar or risky work
 
-> Pair a wide leash with `claude --sandbox` — autonomy ≠ unbounded blast radius.
+> Pair a wide leash with the sandbox (`/sandbox`) — autonomy ≠ unbounded blast radius.
 
 ---
 

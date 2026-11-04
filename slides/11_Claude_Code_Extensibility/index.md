@@ -196,7 +196,9 @@ Deterministic (Hook):
 
 ## Hook Lifecycle Events
 
-Three hook events you can tap into:
+<!-- .slide: class="dense" -->
+
+Claude Code has many hook events (SessionStart, UserPromptSubmit, PreCompact, ...). These three wrap the tool loop:
 
 ```text
   Think --> PreToolUse --> Execute Tool
@@ -218,22 +220,26 @@ Three hook events you can tap into:
 
 ## Configuring Hooks
 
+<!-- .slide: class="dense" -->
+
 Hooks live in `.claude/settings.json`:
 
 ```json
 { "hooks": {
     "PostToolUse": [{
       "matcher": "Edit|Write",
-      "command": "npx prettier --write $CLAUDE_FILE_PATH"
+      "hooks": [{ "type": "command", "command":
+        "jq -r .tool_input.file_path | xargs npx prettier --write" }]
     }],
     "PreToolUse": [{
       "matcher": "Edit",
-      "command": "bash .claude/hooks/check-protected.sh"
+      "hooks": [{ "type": "command",
+        "command": "bash .claude/hooks/check-protected.sh" }]
     }]
 } }
 ```
 
-The `matcher` filters which tool triggers the hook. Without a matcher, the hook runs for every tool call.
+The `matcher` filters which tool triggers the hook. Each hook gets the event as **JSON on stdin** (e.g. `tool_input.file_path`).
 
 <!-- vertical -->
 
@@ -246,8 +252,8 @@ Hook exit codes control what happens next:
 | Exit Code | Meaning | Effect |
 | ----------- | --------- | -------- |
 | **0** | Success | Continue normally |
-| **2** | Block with feedback | Tool call is blocked; stdout is shown to Claude as feedback |
-| **Non-zero (other)** | Error | Hook failure is reported, execution continues |
+| **2** | Block with feedback | Tool call is blocked; **stderr** is shown to Claude as feedback |
+| **Any other code** | Non-blocking error | Hook failure is reported, execution continues |
 
 Exit code 2 is powerful -- it lets hooks **reject actions** and explain why.
 
@@ -255,28 +261,40 @@ Exit code 2 is powerful -- it lets hooks **reject actions** and explain why.
 
 ## Hook Examples
 
+<!-- .slide: class="dense" -->
+
 **Auto-format on edit** (PostToolUse hook):
 
 ```json
 { "matcher": "Edit|Write",
-  "command": "npx prettier --write $CLAUDE_FILE_PATH" }
+  "hooks": [{ "type": "command", "command":
+    "jq -r .tool_input.file_path | xargs npx prettier --write" }] }
 ```
+
+The hook reads the event JSON on stdin, pulls out the edited file's path, and formats that file.
+
+<!-- vertical -->
+
+## Hook Examples (cont.)
+
+<!-- .slide: class="dense" -->
 
 **Block edits to protected files** (PreToolUse hook, exit code 2):
 
 ```bash
 #!/bin/bash
 # .claude/hooks/check-protected.sh
+FILE=$(jq -r '.tool_input.file_path')   # event JSON on stdin
 PROTECTED=(".env" ".env.local" "secrets.json")
 for p in "${PROTECTED[@]}"; do
-  if [[ "$CLAUDE_FILE_PATH" == *"$p"* ]]; then
-    echo "BLOCKED: Cannot edit $p."; exit 2
+  if [[ "$FILE" == *"$p"* ]]; then
+    echo "BLOCKED: Cannot edit $p." >&2; exit 2
   fi
 done
 exit 0
 ```
 
-Exit code 2 blocks the edit and feeds the message back to Claude. Exit code 0 means continue.
+Exit code 2 blocks the edit and feeds the **stderr** message back to Claude. Exit code 0 means continue.
 
 <!-- vertical -->
 
@@ -290,7 +308,7 @@ Exit code 2 blocks the edit and feeds the message back to Claude. Exit code 0 me
 | **Mechanism** | Natural language instructions | Shell commands |
 | **Reliability** | ~90% (can be forgotten) | 100% (guaranteed) |
 | **Best for** | Style, conventions, preferences | Formatting, linting, access control |
-| **Feedback** | Claude reads and interprets | Exit codes and stdout |
+| **Feedback** | Claude reads and interprets | Exit codes and stderr |
 
 **Use CLAUDE.md** for guidelines. **Use hooks** for rules that must never be broken.
 
@@ -371,14 +389,14 @@ Share MCP configurations via `.mcp.json` in your repo:
     "postgres": {
       "command": "npx",
       "args": ["@anthropic/mcp-server-postgres",
-        "--connection-string", "$DATABASE_URL"] },
+        "--connection-string", "${DATABASE_URL}"] },
     "playwright": {
       "command": "npx",
       "args": ["@anthropic/mcp-server-playwright"] }
 } }
 ```
 
-Commit to git -- every teammate gets the same MCP connections automatically.
+Commit to git -- each teammate approves the project's servers once, then everyone has the same MCP connections.
 
 <!-- vertical -->
 
@@ -444,20 +462,20 @@ test('dashboard renders correctly', async () => {
 
 When you add many MCP servers, their **tool definitions consume context**.
 
-Claude Code activates **Tool Search** automatically when tool definitions exceed ~10% of the context window.
+By default, Claude Code uses **Tool Search**: MCP tool definitions are deferred, and Claude loads them on demand.
 
 ```text
-Before Tool Search:
+Without Tool Search:
   All tool definitions loaded in context
   (hundreds of tools = thousands of tokens)
 
-With Tool Search:
-  Tools indexed separately
-  Claude queries for relevant tools on demand
-  Only matched tools enter context
+With Tool Search (the default):
+  Only tool names load at session start
+  Claude searches for the tools it needs
+  Only those full definitions enter context
 ```
 
-You don't need to configure this -- it activates automatically as you add more MCP servers.
+Nothing to configure. `ENABLE_TOOL_SEARCH=auto` switches to a ~10% threshold; `false` loads every tool upfront.
 
 <!-- vertical -->
 
@@ -686,7 +704,7 @@ The team lead breaks down tasks, assigns them to agents, and coordinates results
 
 ## How Agent Teams Work
 
-Each agent has an **independent context window**, its own **worktree**, and an **assigned scope**. Communication happens through the team lead, not directly between agents.
+One session is the **team lead**; each teammate has an **independent context window** and an **assigned scope**. Teammates share a task list and **message each other directly**, and you can talk to any teammate without going through the lead.
 
 **Good fit:** Large features with separable sub-tasks, independent modules
 
@@ -872,7 +890,7 @@ After 15 minutes: review, resolve conflicts, merge.
 - Configure at least one hook
 - Document your extensibility setup in CLAUDE.md
 
-**Weekly Quiz 12** -- Claude Code Extensibility concepts
+**Weekly Quiz 12** -- on the Week 12 readings (Agent Architectures & SDK), due before next class
 
 **P3 Sprint 2** -- continue sprint work with your partner
 

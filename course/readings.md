@@ -324,6 +324,11 @@ All URLs have been verified as of January 2026.
 | MCP Specification | Model Context Protocol official docs | https://modelcontextprotocol.io/ |
 | MCP GitHub Repository | Reference implementations and examples | https://github.com/modelcontextprotocol |
 
+**Reviewing AI-Generated Code**
+| Resource | Description | URL |
+|----------|-------------|-----|
+| Hallucinations in code are the least dangerous form of LLM mistakes (Simon Willison) | Why a hallucinated API fails loudly, and the subtler mistakes to review for | https://simonwillison.net/2025/Mar/2/hallucinations-in-code/ |
+
 ### 📖 Recommended
 
 | Resource | Description | URL |
@@ -488,7 +493,7 @@ All URLs have been verified as of January 2026.
 | 8 | Advanced IDE AI Features | P2 from Zero handout, MCP intro + architecture, Antigravity browser docs, debugging guides |
 | 9 | Claude Code Foundations | Claude Code docs, Skilljar (Intro, Setup, Context), CLAUDE.md, context management |
 | 10 | Claude Code Workflows & Dev Practices | Skilljar (Custom Commands, GitHub), spec-driven development (best-practices, harness design, Böckeler), TDD frameworks, GitHub Actions, CI/CD |
-| 11 | Claude Code Extensibility | Skilljar (MCP, Hooks, SDK), Skills, Hooks, MCP, Sub-agents, Worktrees, Plugins |
+| 11 | Claude Code Extensibility | Skilljar (MCP, Hooks, SDK), Skills, Hooks, MCP, Sub-agents, Worktrees, Plugins, Willison on hallucinated code |
 | 12 | Agent Architectures & SDK | Building Effective Agents, Agent SDK docs, tool use, multi-agent patterns |
 | 13 | AI Security & Code Quality | OWASP, OpenSSF guide, eval frameworks, AI code review, agent safety |
 | 14 | Production & Course Synthesis | Prompt caching, deployment, harness design, RAG, long-running agents |

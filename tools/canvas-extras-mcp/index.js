@@ -62,6 +62,17 @@ async function canvas(method, path, body) {
   return text ? JSON.parse(text) : {};
 }
 
+// GET every page of a list endpoint (Canvas pages at per_page items; a short page is the last).
+async function canvasAll(path) {
+  const sep = path.includes("?") ? "&" : "?";
+  const all = [];
+  for (let page = 1; ; page++) {
+    const batch = await canvas("GET", `${path}${sep}per_page=100&page=${page}`);
+    all.push(...batch);
+    if (batch.length < 100) return all;
+  }
+}
+
 const server = new McpServer({
   name: "canvas-extras-mcp",
   version: "1.0.0",
@@ -535,9 +546,9 @@ server.tool(
     group_category_id: z.string().describe("Group category (group set) ID"),
   },
   async ({ group_category_id }) => {
-    const groups = await canvas("GET", `/group_categories/${group_category_id}/groups?per_page=100`);
+    const groups = await canvasAll(`/group_categories/${group_category_id}/groups`);
     const result = await Promise.all(groups.map(async (g) => {
-      const users = await canvas("GET", `/groups/${g.id}/users?per_page=100`);
+      const users = await canvasAll(`/groups/${g.id}/users`);
       return {
         id: g.id,
         name: g.name,
@@ -562,7 +573,7 @@ server.tool(
     name: z.string().optional().describe("Assignment name"),
     position: z.number().optional().describe("Position within the assignment group"),
     group_category_id: z.number().optional().describe("Group set ID that makes this a group assignment"),
-    omit_from_final_grade: z.boolean().optional().describe("Exclude this assignment from the final grade (e.g. to excuse a never-published assignment for everyone)"),
+    omit_from_final_grade: z.boolean().optional().describe("Exclude this assignment from the final grade (scores stay in the gradebook but don't count; this is not the same as excusing)"),
   },
   async ({ section, course_id, assignment_id, assignment_group_id, name, position, group_category_id, omit_from_final_grade }) => {
     course_id = resolveCourse({ section, course_id });
@@ -694,13 +705,21 @@ server.tool(
   },
   async ({ section, course_id, assignment_id, dry_run }) => {
     course_id = resolveCourse({ section, course_id });
-    const subs = await canvas("GET", `/courses/${course_id}/assignments/${assignment_id}/submissions?per_page=100`);
-    if (subs.length === 100) throw new Error("100+ submissions: pagination not implemented; refusing to act on a partial list");
+    // A still-past due date lets the policy post the grade again, so report it and refuse a real run.
+    const assignment = await canvas("GET", `/courses/${course_id}/assignments/${assignment_id}`);
+    const pastDue = assignment.due_at != null && new Date(assignment.due_at) <= new Date();
+    const subs = await canvasAll(`/courses/${course_id}/assignments/${assignment_id}/submissions`);
     const targets = subs.filter((s) => s.score != null && !s.submitted_at && !s.grader_id && !s.excused);
-    const summary = { assignment_id, total_submissions: subs.length, to_clear: targets.map((s) => ({ user_id: s.user_id, score: s.score })) };
+    // missing / late_policy_status are reported so a human can confirm the heuristic before a real run.
+    const summary = {
+      assignment_id, due_at: assignment.due_at, past_due: pastDue, total_submissions: subs.length,
+      to_clear: targets.map((s) => ({ user_id: s.user_id, score: s.score, missing: s.missing, late_policy_status: s.late_policy_status })),
+    };
+    if (pastDue) summary.warning = "Due date is in the past: the missing-submission policy may re-post these grades. Move the due date later before clearing.";
     if (dry_run || targets.length === 0) {
       return { content: [{ type: "text", text: JSON.stringify({ dry_run: true, ...summary }, null, 2) }] };
     }
+    if (pastDue) throw new Error(summary.warning);
     const grade_data = Object.fromEntries(targets.map((s) => [s.user_id, { posted_grade: "" }]));
     const progress = await canvas("POST", `/courses/${course_id}/assignments/${assignment_id}/submissions/update_grades`, { grade_data });
     return { content: [{ type: "text", text: JSON.stringify({ dry_run: false, ...summary, progress }, null, 2) }] };

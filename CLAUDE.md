@@ -135,7 +135,7 @@ Two MCP servers are configured for this project in `.mcp.json` (repo root; they 
 - `canvas_list_quizzes` — list all quizzes in a course
 - `canvas_update_quiz_question` — update existing quiz questions
 - `canvas_create_rubric` — create a rubric and associate it with an assignment for grading
-- `canvas_update_assignment` — update assignment fields not supported by `canvas-lms` (e.g. `assignment_group_id`, `position`, `group_category_id`)
+- `canvas_update_assignment` — update assignment fields not supported by `canvas-lms` (e.g. `assignment_group_id`, `position`, `group_category_id`, `omit_from_final_grade`)
 - `canvas_list_group_categories` — list all group categories (group sets) in a course
 - `canvas_create_group` — create a group inside a group category (group set)
 - `canvas_update_group` — update an existing group (e.g. rename it)
@@ -143,6 +143,7 @@ Two MCP servers are configured for this project in `.mcp.json` (repo root; they 
 - `canvas_list_course_users` — look up enrolled users (and their Canvas user IDs) by name
 - `canvas_list_quiz_submissions` — read per-student moderation state (`extra_time`, `extra_attempts`)
 - `canvas_set_quiz_extension` — grant extra time/attempts on a quiz (the API behind *Moderate This Quiz*)
+- `canvas_clear_auto_grades` — clear grades Canvas's missing-submission policy auto-posted (no submission, no grader); dry run by default
 
 **Quiz creation workflow:** Use `canvas-extras` (not `canvas-lms`) for creating quizzes and adding questions. The `canvas-extras` server provides the full quiz creation pipeline: `canvas_create_quiz` → `canvas_create_quiz_question` (repeat) → `canvas_list_quiz_questions` (verify). Note: `canvas_list_quiz_questions` paginates at 10 results by default.
 

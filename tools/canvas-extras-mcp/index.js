@@ -562,14 +562,16 @@ server.tool(
     name: z.string().optional().describe("Assignment name"),
     position: z.number().optional().describe("Position within the assignment group"),
     group_category_id: z.number().optional().describe("Group set ID that makes this a group assignment"),
+    omit_from_final_grade: z.boolean().optional().describe("Exclude this assignment from the final grade (e.g. to excuse a never-published assignment for everyone)"),
   },
-  async ({ section, course_id, assignment_id, assignment_group_id, name, position, group_category_id }) => {
+  async ({ section, course_id, assignment_id, assignment_group_id, name, position, group_category_id, omit_from_final_grade }) => {
     course_id = resolveCourse({ section, course_id });
     const assignment = {};
     if (assignment_group_id != null) assignment.assignment_group_id = assignment_group_id;
     if (name != null) assignment.name = name;
     if (position != null) assignment.position = position;
     if (group_category_id != null) assignment.group_category_id = group_category_id;
+    if (omit_from_final_grade != null) assignment.omit_from_final_grade = omit_from_final_grade;
     const result = await canvas("PUT", `/courses/${course_id}/assignments/${assignment_id}`, { assignment });
     return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] };
   }
@@ -673,6 +675,35 @@ server.tool(
       login_id,
     }));
     return { content: [{ type: "text", text: JSON.stringify(users, null, 2) }] };
+  }
+);
+
+// --- Tool: Clear Auto-Assigned Grades ---
+// Publishing a graded item after its due date lets Canvas's missing-submission
+// policy post a grade (usually 0) for every student before anyone could submit.
+// Moving the due date later does not remove those grades. This clears only the
+// grades nobody earned: no submission, and no human grader.
+server.tool(
+  "canvas_clear_auto_grades",
+  "Clear grades Canvas auto-assigned (missing-submission policy) on an assignment: only submissions with no submitted_at and no grader. Dry run by default.",
+  {
+    section: sectionSchema(),
+    course_id: courseIdSchema(),
+    assignment_id: z.string().describe("Assignment ID"),
+    dry_run: z.boolean().optional().default(true).describe("List what would be cleared without changing anything (default true)"),
+  },
+  async ({ section, course_id, assignment_id, dry_run }) => {
+    course_id = resolveCourse({ section, course_id });
+    const subs = await canvas("GET", `/courses/${course_id}/assignments/${assignment_id}/submissions?per_page=100`);
+    if (subs.length === 100) throw new Error("100+ submissions: pagination not implemented; refusing to act on a partial list");
+    const targets = subs.filter((s) => s.score != null && !s.submitted_at && !s.grader_id && !s.excused);
+    const summary = { assignment_id, total_submissions: subs.length, to_clear: targets.map((s) => ({ user_id: s.user_id, score: s.score })) };
+    if (dry_run || targets.length === 0) {
+      return { content: [{ type: "text", text: JSON.stringify({ dry_run: true, ...summary }, null, 2) }] };
+    }
+    const grade_data = Object.fromEntries(targets.map((s) => [s.user_id, { posted_grade: "" }]));
+    const progress = await canvas("POST", `/courses/${course_id}/assignments/${assignment_id}/submissions/update_grades`, { grade_data });
+    return { content: [{ type: "text", text: JSON.stringify({ dry_run: false, ...summary, progress }, null, 2) }] };
   }
 );
 

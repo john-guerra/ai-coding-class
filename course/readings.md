@@ -247,7 +247,7 @@ All URLs have been verified as of January 2026.
 |----------|-------------|-----|
 | Claude Code Overview | What Claude Code is and how to get started | https://code.claude.com/docs/en/overview |
 | CLAUDE.md — Project Instructions | How to write effective CLAUDE.md files | https://code.claude.com/docs/en/memory#claude-md-files |
-| Context Management | Managing context window, /clear, /compact, checkpoints | https://code.claude.com/docs/en/context-management |
+| How Claude Code Works | Agentic loop, context window, auto-compaction, sessions (--continue/--resume), checkpoints | https://code.claude.com/docs/en/how-claude-code-works |
 | Permissions & Security | Permission model, allowlists, sandboxing | https://code.claude.com/docs/en/permissions |
 | Settings & Configuration | CLI flags, config files, settings hierarchy | https://code.claude.com/docs/en/settings |
 
@@ -326,7 +326,7 @@ All URLs have been verified as of January 2026.
 
 | Resource | Description | URL |
 |----------|-------------|-----|
-| Playwright MCP Server | Browser testing via MCP | https://github.com/anthropics/mcp-servers/tree/main/playwright |
+| Playwright MCP Server | Browser testing via MCP | https://github.com/microsoft/playwright-mcp |
 | Claude Code Plugins | Plugin marketplace and community extensions | https://code.claude.com/docs/en/plugins |
 
 ---

@@ -358,9 +358,9 @@ Claude Code merges multiple CLAUDE.md files from different locations:
               CLAUDE.md      (4) Directory -- test-specific rules
 ```
 
-**Merge order:** Global -> Project root -> Subdirectories (most specific wins).
+**Load order:** Global -> Root -> Subdirectories. Nothing overrides: files are **concatenated**, closer ones read last. Keep them consistent, since contradictions resolve unpredictably.
 
-Use this to set global preferences (editor style, commit format) while keeping project-specific rules in each repo.
+Global: personal preferences. Project: team rules.
 
 <!-- vertical -->
 
@@ -368,11 +368,11 @@ Use this to set global preferences (editor style, commit format) while keeping p
 
 Claude Code can **remember things across sessions** on its own.
 
-When you tell it something important, it may save it to CLAUDE.md automatically:
+When you tell it something important, it may save it to its **auto memory**, a separate folder from CLAUDE.md:
 
 ```text
 You: "Always use vitest instead of jest in this project"
-Claude Code: "I'll remember that." (adds to CLAUDE.md)
+Claude Code: saves it to ~/.claude/projects/<project>/memory/
 ```
 
 You can also explicitly ask:
@@ -381,7 +381,7 @@ You can also explicitly ask:
 You: "Remember that our API rate limit is 100 req/min"
 ```
 
-Check your CLAUDE.md periodically -- auto-memories accumulate and may need pruning.
+`MEMORY.md` indexes that folder and loads every session. Review it with `/memory`, since memories accumulate and may need pruning.
 
 <!-- vertical -->
 
@@ -433,20 +433,20 @@ It chains tools naturally. A single prompt can trigger 10+ tool calls in sequenc
 
 <!-- .slide: class="dense" -->
 
-Every tool call requires your approval by default:
+Claude asks before acting unless the **permission mode** or an **allow rule** says otherwise.
 
-```text
-Claude wants to run: npm test
-Allow? (y/n/always)
-```
+**Permission modes** (Shift+Tab cycles; `auto` is the default from v2.1.283):
 
-**Three permission levels:**
+| Mode | Runs without asking |
+| ------- | ---------- |
+| `default` | Reads only |
+| `acceptEdits` | Reads, file edits, mkdir/mv/cp |
+| `plan` | Reads; no edits to source files |
+| `auto` | Everything, with background safety checks |
+| `dontAsk` | Pre-approved tools only; the rest is denied |
+| `bypassPermissions` | Everything (isolated VMs/containers only) |
 
-| Level | Behavior | When to Use |
-| ------- | ---------- | ------------- |
-| **Ask every time** | Approve each tool call | Learning, unfamiliar projects |
-| **Allowlist** | Auto-approve specific tools/commands | Daily workflow, trusted commands |
-| **YOLO mode** | Auto-approve everything | Sandboxed environments only |
+Allowlists are **rules** layered on top of any mode (next slide).
 
 <!-- vertical -->
 
@@ -502,17 +502,17 @@ claude --sandbox
 
 # Context Management
 
-> The 200K token window is your most important resource
+> The context window is your most important resource
 
 <!-- vertical -->
 
 ## Why Context Matters
 
-Claude Code has a ~200K token context window. That sounds like a lot, but:
+Current models give Claude Code a 1M-token context window. That sounds like a lot, but:
 
-- A medium codebase can be 500K+ tokens
 - Every file read, tool output, and conversation message consumes tokens
-- When context fills up, Claude Code loses track of earlier information
+- Long sessions still fill it up
+- Near the limit, Claude **auto-compacts** into a summary, and detailed early instructions may be lost
 
 **Context is like RAM -- you need to manage it actively.**
 
@@ -594,18 +594,17 @@ Shows a list of recent sessions. Useful when juggling multiple tasks.
 
 <!-- .slide: class="dense" -->
 
-Use `/context` to inspect what's in your session window:
+Use `/context` to see what's in your session window. It shows:
 
 ```bash
 > /context
 ```
 
-Shows:
 - Current token usage vs. limit
 - What files and conversations are loaded
 - Whether CLAUDE.md is active
 
-**Why it matters:** Claude Code has a finite context window. When it fills up, older context gets dropped silently — you may get worse answers without knowing why. `/context` makes the invisible visible.
+**Why it matters:** near the limit, Claude auto-compacts, and early instructions can get lost unnoticed. `/context` makes the invisible visible.
 
 > Rule of thumb: if responses start feeling "off," check `/context` first.
 
@@ -785,7 +784,7 @@ You'll see a thinking indicator while it works through the problem.
 </div>
 </div>
 
-**You don't need to enable it** -- Claude Code uses extended thinking automatically when the task warrants it.
+**You don't need to enable it.** On current models thinking is always on, and the model decides how much to think. Add `ultrathink` to a prompt for deeper reasoning on one turn.
 
 
 <!-- vertical -->
@@ -941,7 +940,7 @@ This is the workflow you'll use daily in P3.
 | Claude Code in Action (Intro, Setup, Context) | [anthropic.skilljar.com/claude-code-in-action](https://anthropic.skilljar.com/claude-code-in-action) |
 | Claude Code Overview | [code.claude.com/docs/en/overview](https://code.claude.com/docs/en/overview) |
 | CLAUDE.md Documentation | [code.claude.com/docs/en/claude-md](https://code.claude.com/docs/en/claude-md) |
-| Context Management Docs | [code.claude.com/docs/en/context-management](https://code.claude.com/docs/en/context-management) |
+| How Claude Code Works | [code.claude.com/docs/en/how-claude-code-works](https://code.claude.com/docs/en/how-claude-code-works) |
 | Permissions & Security | [code.claude.com/docs/en/permissions](https://code.claude.com/docs/en/permissions) |
 
 <!-- vertical -->

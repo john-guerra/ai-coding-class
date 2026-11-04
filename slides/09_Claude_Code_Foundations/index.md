@@ -175,12 +175,12 @@ No Node.js needed. Auto-updates in the background. Native Windows: install [Git 
 
 | Method | How |
 | --- | --- |
-| **Homebrew** | `brew install --cask claude-code` (no auto-update: `brew upgrade claude-code`) |
-| **WinGet** | `winget install Anthropic.ClaudeCode` (no auto-update: `winget upgrade Anthropic.ClaudeCode`) |
+| **Homebrew** | `brew install --cask claude-code` (no auto-update by default: `brew upgrade claude-code`) |
+| **WinGet** | `winget install Anthropic.ClaudeCode` (no auto-update by default: `winget upgrade Anthropic.ClaudeCode`) |
 | **VS Code / JetBrains** | Search "Claude Code" in the extensions marketplace |
 | **Desktop App** | Download from [claude.ai/download](https://claude.ai/download) |
 
-All use the same engine. Needs a Pro, Max, Team, Enterprise, or Console account (the free plan doesn't include Claude Code).
+All use the same engine. Needs a Pro, Max, Ultra, Team, Enterprise, or Console account (the free plan doesn't include Claude Code).
 
 <small>npm still works (`npm install -g @anthropic-ai/claude-code`, Node 22+) but is no longer the default. See [advanced setup](https://code.claude.com/docs/en/setup).</small>
 

@@ -106,7 +106,7 @@ When you type `/fix-issue`, Claude Code loads the `SKILL.md` and follows its ins
 
 <pre><code class="yaml">---​
 name: fix-issue
-description: Fix a GitHub issue: branch, implement, test, PR.
+description: "Fix a GitHub issue: branch, implement, test, PR."
 disable-model-invocation: true
 ---​
 
@@ -156,6 +156,8 @@ Use this for potentially destructive operations like deployment, database migrat
 
 ## Sharing Skills Across Teams
 
+<!-- .slide: class="dense" -->
+
 Skills are committed to your repo in `.claude/skills/`. This means:
 
 - **Every team member** gets the same workflows
@@ -164,7 +166,7 @@ Skills are committed to your repo in `.claude/skills/`. This means:
 - **Skills are versioned** in git history
 
 ```bash
-git add .claude/skills/fix-issue.md
+git add .claude/skills/fix-issue/
 git commit -m "Add fix-issue skill for standardized bug fix workflow"
 ```
 
@@ -232,7 +234,7 @@ Hooks live in `.claude/settings.json`:
         "jq -r .tool_input.file_path | xargs npx prettier --write" }]
     }],
     "PreToolUse": [{
-      "matcher": "Edit",
+      "matcher": "Edit|Write",
       "hooks": [{ "type": "command",
         "command": "bash .claude/hooks/check-protected.sh" }]
     }]
@@ -252,7 +254,7 @@ Hook exit codes control what happens next:
 | Exit Code | Meaning | Effect |
 | ----------- | --------- | -------- |
 | **0** | Success | Continue normally |
-| **2** | Block with feedback | Tool call is blocked; **stderr** is shown to Claude as feedback |
+| **2** | Block with feedback | PreToolUse: tool call is blocked; **stderr** is shown to Claude as feedback |
 | **Any other code** | Non-blocking error | Hook failure is reported, execution continues |
 
 Exit code 2 is powerful -- it lets hooks **reject actions** and explain why.
@@ -306,7 +308,7 @@ Exit code 2 blocks the edit and feeds the **stderr** message back to Claude. Exi
 | -------- | ----------- | ------- |
 | **Enforcement** | Advisory -- Claude _should_ follow | Deterministic -- always executes |
 | **Mechanism** | Natural language instructions | Shell commands |
-| **Reliability** | ~90% (can be forgotten) | 100% (guaranteed) |
+| **Reliability** | Can be forgotten mid-task | Runs every time (a crashed hook doesn't block) |
 | **Best for** | Style, conventions, preferences | Formatting, linting, access control |
 | **Feedback** | Claude reads and interprets | Exit codes and stderr |
 
@@ -360,23 +362,22 @@ MCP eliminates the copy-paste loop between Claude Code and external tools.
 
 ## Adding an MCP Server
 
+<!-- .slide: class="dense" -->
+
 ```bash
-# Add a server for the current project
-claude mcp add postgres -- \
-  npx @anthropic/mcp-server-postgres \
-  --connection-string "$DATABASE_URL"
+# A database server for the current project (use a read-only user)
+claude mcp add --transport stdio db -- npx -y @bytebase/dbhub \
+  --dsn "$DATABASE_URL"
 
-# Add a Playwright server for browser testing
-claude mcp add playwright -- \
-  npx @anthropic/mcp-server-playwright
+# A Playwright server for browser testing
+claude mcp add playwright npx @playwright/mcp@latest
 
-# Add a Figma server
-claude mcp add figma -- \
-  npx @anthropic/mcp-server-figma \
-  --token "$FIGMA_TOKEN"
+# Figma's remote server (you sign in on first use)
+claude mcp add --transport http figma \
+  https://mcp.figma.com/mcp
 ```
 
-Servers run as child processes. Claude Code discovers their tools automatically.
+Local (stdio) servers run as child processes; remote ones connect over HTTP. Claude Code discovers their tools automatically.
 
 <!-- vertical -->
 
@@ -386,13 +387,13 @@ Share MCP configurations via `.mcp.json` in your repo:
 
 ```json
 { "mcpServers": {
-    "postgres": {
+    "db": {
       "command": "npx",
-      "args": ["@anthropic/mcp-server-postgres",
-        "--connection-string", "${DATABASE_URL}"] },
+      "args": ["-y", "@bytebase/dbhub",
+        "--dsn", "${DATABASE_URL}"] },
     "playwright": {
       "command": "npx",
-      "args": ["@anthropic/mcp-server-playwright"] }
+      "args": ["@playwright/mcp@latest"] }
 } }
 ```
 
@@ -440,13 +441,13 @@ test('search filters by name', async ({ page }) => {
 Vitest 4.0's Browser Mode enables **screenshot-based regression testing** — catch styling bugs that unit and E2E tests miss:
 
 ```javascript
-import { test, expect } from 'vitest';
-import { page } from '@vitest/browser/context';
+import { expect, test } from 'vitest';
+import { page } from 'vitest/browser';
 
 test('dashboard renders correctly', async () => {
-  await page.goto('/dashboard');
-  await expect(page.elementLocator('.dashboard'))
-    .toMatchScreenshot('dashboard.png');
+  // render your Dashboard component first
+  await expect(page.getByTestId('dashboard'))
+    .toMatchScreenshot('dashboard');
 });
 ```
 
@@ -481,12 +482,16 @@ Nothing to configure. `ENABLE_TOOL_SEARCH=auto` switches to a ~10% threshold; `f
 
 ## Building a Simple MCP Server
 
+<!-- .slide: class="dense" -->
+
 An MCP server exposes tools via the MCP protocol:
 
 ```javascript
 import { McpServer } from
-  "@modelcontextprotocol/sdk/server";
-const server = new McpServer({ name: "my-tools" });
+  "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from
+  "@modelcontextprotocol/sdk/server/stdio.js";
+const server = new McpServer({ name: "my-tools", version: "1.0.0" });
 
 server.tool("get_user_count",
   "Returns the number of registered users",
@@ -495,6 +500,7 @@ server.tool("get_user_count",
     return { content: [{ type: "text",
       text: `There are ${count} users.` }] };
 });
+await server.connect(new StdioServerTransport());
 ```
 
 This course's own Canvas integration uses a custom MCP server (`tools/canvas-extras-mcp/`).
@@ -525,9 +531,11 @@ Each sub-agent has its own **instructions, constraints, and context window**. Th
 
 ## Anatomy of a Sub-agent
 
-Sub-agent files live in `.claude/agents/` with YAML frontmatter specifying `name` and `isolation`.
+<!-- .slide: class="dense" -->
 
-Example: `security-reviewer.md` with frontmatter `name: security-reviewer` and `isolation: worktree`
+Sub-agent files live in `.claude/agents/` with YAML frontmatter: `name` and `description` are required; `isolation` is optional.
+
+Example: `security-reviewer.md` with `name: security-reviewer`, a `description` of when to use it, and `isolation: worktree`
 
 The body contains the role, instructions, and output format:
 
@@ -565,7 +573,7 @@ Sub-agent worktree: ~/project/.claude/
 
 | Feature | Skills | Sub-agents |
 | --------- | -------- | ------------ |
-| **Runs in** | Your main context | Isolated context window |
+| **Runs in** | Your main context (unless `context: fork`) | Isolated context window |
 | **File access** | Your working tree | Own worktree (if isolated) |
 | **Best for** | Defined step-by-step workflows | Open-ended review, analysis |
 | **Context** | Shares your context | Has its own context |
@@ -583,9 +591,13 @@ Sub-agent worktree: ~/project/.claude/
 
 ## The --worktree Flag
 
+<!-- .slide: class="dense" -->
+
 ```bash
-claude --worktree
+claude --worktree feature-auth
 ```
+
+Omit the name and Claude generates one.
 
 Creates a **new git worktree** in `.claude/worktrees/` with its own branch. Claude Code works there without touching your main working directory.
 

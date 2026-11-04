@@ -44,7 +44,7 @@ implement. *Signal lives in files, not in chat history.*
 | Manual (`default`) | prompts before edits & commands | new / untrusted repo |
 | Allowlist | pre-approve safe cmds | known repo |
 | **Plan mode** (Shift+Tab) | no edits until approved | risky / >3 files |
-| **Auto mode** | classifiers approve safe, surface risky | trusted env |
+| **Auto mode** | classifiers approve safe, block risky | trusted env |
 | YOLO / bypass | approve ~everything | sandboxes / CI only |
 
 **Start restrictive; widen as trust builds.**
@@ -57,6 +57,6 @@ Since Claude Code v2.1.283, auto mode is where interactive terminal and VS Code 
 - **How:** 3 tiers — (1) safe allowlist, (2) in-project file ops (VCS-reviewable), (3) everything
   else → a transcript classifier that sees *only your messages + the action* (so the agent can't
   rationalize itself into approval).
-- **Caveat:** ~**17% false-negative** rate — ~1 in 6 risky actions slip through. *Not a
+- **Caveat:** ~**17% false-negative** rate on real over-eager actions — ~1 in 6 of those slipped through in Anthropic's sample (n=52). *Not a
   replacement for human review on high-stakes infra.*
 - **Switch:** `Shift+Tab` cycles auto → manual → accept edits → plan; `claude --permission-mode auto` starts in it. `claude auto-mode defaults` prints the classifier's built-in rules.

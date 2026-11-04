@@ -786,7 +786,7 @@ We'll discuss **2–3 of the best prompts**.
 
 ## Before Session 2 (pre-work)
 
-- **Install & authenticate Claude Code**: `curl -fsSL https://claude.ai/install.sh | bash` (Windows: [quickstart](https://code.claude.com/docs/en/quickstart#native-install-recommended)), then run `claude` to log in.
+- **Install & authenticate Claude Code**: `curl -fsSL https://claude.ai/install.sh | bash` (Windows: [quickstart](https://code.claude.com/docs/en/quickstart)), then run `claude` to log in.
 - **Clone the Linkstash starter repo** and run the smoke test.
 - Stuck? Come to the 15-min office hours before S2.
 

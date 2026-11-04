@@ -489,7 +489,7 @@ Autonomy = **which actions need a "yes":**
 | **Manual** (`default`) | Prompts before edits & commands | New / untrusted repo |
 | **Allowlist** | Pre-approve safe cmds | Known repo |
 | **Plan mode** | No edits until approved | Risky / >3 files |
-| **Auto mode** | Approve safe, surface risky | Trusted env |
+| **Auto mode** | Approve safe, block risky | Trusted env |
 | **YOLO / bypass** | Approve ~everything | Sandboxes / CI only |
 
 > **Start restrictive, widen as trust builds.**
@@ -554,8 +554,8 @@ the agent **can't talk itself into approval**.
 
 ## Auto Mode — The Honest Caveat
 
-> **~17% false-negative rate** on real over-eager actions — about **1 in 6** dangerous actions slip
-> through.
+> **~17% false-negative rate** on real over-eager actions — about **1 in 6** of those slipped
+> through in Anthropic's sample (n=52).
 
 - Mostly: it can't verify how far your consent extends.
 - **Not a drop-in replacement for careful human review** on high-stakes infrastructure.

@@ -55,7 +55,7 @@ actions require a human "yes"**, not as a single autonomy dial.
 | **Manual** (`default`) | Every consequential tool call prompts `Allow? (y/n/always)` | New/untrusted repo; learning |
 | **Allowlist** | Pre-approve safe commands via `permissions.allow` (e.g. `Bash(npm test)`, `Read`, `Edit`) | Steady work in a known repo |
 | **Plan mode** | Agent explores + proposes a plan; makes **no edits** until you approve (Shift+Tab / `/plan` prefix) | >3 files, unfamiliar area, risky change |
-| **Auto mode** | AI classifiers auto-approve safe actions, surface only risky ones (see §3) | Trusted env; want throughput without rubber-stamping |
+| **Auto mode** | AI classifiers auto-approve safe actions and block risky ones (see §3) | Trusted env; want throughput without rubber-stamping |
 | **"YOLO" / bypass** | Auto-approve nearly everything | Sandboxes/CI only; never on high-stakes infra |
 
 Guidance taught in the course: **"Start restrictive, widen as trust builds."** Pair a wide leash
@@ -113,8 +113,8 @@ Real blocked examples: deleting remote branches from vague instructions, prod DB
 authorization, uploading credentials to unauthorized locations.
 
 ### The honest caveat (teach this — it's the trust-calibration moment)
-> **~17% false-negative rate on real over-eager actions** — about **1 in 6 dangerous actions slip
-> through**, mostly because the classifier can't verify whether user consent extends to an action's
+> **~17% false-negative rate on real over-eager actions** (n=52; 5.7% on synthetic exfiltration) —
+> about **1 in 6 of those slipped through**, mostly because the classifier can't verify whether user consent extends to an action's
 > full blast radius. "Auto mode **is not a drop-in replacement for careful human review on
 > high-stakes infrastructure**." Users must "stay aware of residual risk."
 

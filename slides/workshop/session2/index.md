@@ -486,7 +486,7 @@ Autonomy = **which actions need a "yes":**
 
 | Mode | Behavior | When |
 | --- | --- | --- |
-| **Ask each time** | Prompts `y/n/always` | New / untrusted repo |
+| **Manual** (`default`) | Prompts before edits & commands | New / untrusted repo |
 | **Allowlist** | Pre-approve safe cmds | Known repo |
 | **Plan mode** | No edits until approved | Risky / >3 files |
 | **Auto mode** | Approve safe, surface risky | Trusted env |
@@ -522,7 +522,7 @@ The plan is a **document you can edit** — not a message to accept or reject.
 
 ---
 
-## Auto Mode (NEW, 2026)
+## Auto Mode (where sessions now start)
 
 **The problem it solves:** Claude Code users approve **~93%** of permission prompts.
 
@@ -559,7 +559,7 @@ the agent **can't talk itself into approval**.
 
 - Mostly: it can't verify how far your consent extends.
 - **Not a drop-in replacement for careful human review** on high-stakes infrastructure.
-- Enable: `claude auto-mode defaults`.
+- On by default; `Shift+Tab` to Manual for sensitive work.
 
 **Land it as calibrated trust — not maximal trust.**
 

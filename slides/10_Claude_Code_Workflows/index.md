@@ -404,7 +404,7 @@ Claude Code provides the **building blocks**:
 | ------- | ------------- |
 | Explore | Subagents, `@` references, Plan Mode (read-only) |
 | Plan | Plan Mode (`Ctrl+G`), edit plans in your editor |
-| Implement | Normal Mode, tests, screenshots, hooks |
+| Implement | Auto mode (or `acceptEdits`), tests, screenshots, hooks |
 | Commit | `/commit`, PR creation via `gh` |
 
 **You** provide the discipline to use them in sequence.

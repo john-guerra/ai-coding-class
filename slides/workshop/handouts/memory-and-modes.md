@@ -41,7 +41,7 @@ implement. *Signal lives in files, not in chat history.*
 
 | Mode | Behavior | When |
 |---|---|---|
-| Ask each time | prompts `y/n/always` | new / untrusted repo |
+| Manual (`default`) | prompts before edits & commands | new / untrusted repo |
 | Allowlist | pre-approve safe cmds | known repo |
 | **Plan mode** (Shift+Tab) | no edits until approved | risky / >3 files |
 | **Auto mode** | classifiers approve safe, surface risky | trusted env |
@@ -49,7 +49,9 @@ implement. *Signal lives in files, not in chat history.*
 
 **Start restrictive; widen as trust builds.**
 
-## Auto mode (2026) — calibrated trust, not maximal trust
+## Auto mode — calibrated trust, not maximal trust
+
+Since Claude Code v2.1.283, auto mode is where interactive terminal and VS Code sessions start.
 
 - **Why:** ~**93%** of permission prompts get approved → approval fatigue. [source](https://www.anthropic.com/engineering/claude-code-auto-mode)
 - **How:** 3 tiers — (1) safe allowlist, (2) in-project file ops (VCS-reviewable), (3) everything
@@ -57,4 +59,4 @@ implement. *Signal lives in files, not in chat history.*
   rationalize itself into approval).
 - **Caveat:** ~**17% false-negative** rate — ~1 in 6 risky actions slip through. *Not a
   replacement for human review on high-stakes infra.*
-- **Enable:** `claude auto-mode defaults`.
+- **Switch:** `Shift+Tab` cycles auto → manual → accept edits → plan; `claude --permission-mode auto` starts in it. `claude auto-mode defaults` prints the classifier's built-in rules.

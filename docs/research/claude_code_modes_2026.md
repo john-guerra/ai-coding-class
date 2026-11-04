@@ -52,9 +52,9 @@ actions require a human "yes"**, not as a single autonomy dial.
 
 | Level | Behavior | When to use |
 |---|---|---|
-| **Ask every time** | Every consequential tool call prompts `Allow? (y/n/always)` | New/untrusted repo; learning |
+| **Manual** (`default`) | Every consequential tool call prompts `Allow? (y/n/always)` | New/untrusted repo; learning |
 | **Allowlist** | Pre-approve safe commands via `permissions.allow` (e.g. `Bash(npm test)`, `Read`, `Edit`) | Steady work in a known repo |
-| **Plan mode** | Agent explores + proposes a plan; makes **no edits** until you approve (Shift+Tab / `(plan)` prefix) | >3 files, unfamiliar area, risky change |
+| **Plan mode** | Agent explores + proposes a plan; makes **no edits** until you approve (Shift+Tab / `/plan` prefix) | >3 files, unfamiliar area, risky change |
 | **Auto mode** | AI classifiers auto-approve safe actions, surface only risky ones (see §3) | Trusted env; want throughput without rubber-stamping |
 | **"YOLO" / bypass** | Auto-approve nearly everything | Sandboxes/CI only; never on high-stakes infra |
 
@@ -66,7 +66,11 @@ the *how* (agent-owned) and gives a review checkpoint before any file changes.
 
 ---
 
-## 3. Auto mode (NEW, 2026) — permissions without fatigue
+## 3. Auto mode — permissions without fatigue
+
+Update 2026-11-04: since Claude Code v2.1.283, auto mode is the built-in starting permission mode
+for interactive terminal and VS Code sessions on every plan; the CLI labels `default` as
+**Manual**. Source: https://code.claude.com/docs/en/permission-modes
 
 Source (primary): https://www.anthropic.com/engineering/claude-code-auto-mode
 
@@ -115,7 +119,9 @@ authorization, uploading credentials to unauthorized locations.
 > high-stakes infrastructure**." Users must "stay aware of residual risk."
 
 ### Enabling
-- `claude auto-mode defaults` — view the baseline config.
+- It's on by default now (see the update above); `Shift+Tab` cycles auto → manual → accept edits
+  → plan, and `claude --permission-mode auto` starts in it explicitly.
+- `claude auto-mode defaults` — view the baseline config (it prints rules; it doesn't enable anything).
 - Ships with conservative defaults across three customizable areas: **trusted environments, block
   rules, exceptions** — usable immediately without configuration.
 

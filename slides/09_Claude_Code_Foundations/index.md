@@ -439,9 +439,9 @@ Claude asks before acting unless the **permission mode** or an **allow rule** sa
 
 | Mode | Runs without asking |
 | ------- | ---------- |
-| `default` | Reads only |
+| `default` (shown as **Manual**) | Reads only |
 | `acceptEdits` | Reads, file edits, mkdir/mv/cp |
-| `plan` | Reads; no edits to source files |
+| `plan` | Reads and explores; no source edits until you approve |
 | `auto` | Everything, with background safety checks |
 | `dontAsk` | Pre-approved tools only; the rest is denied |
 | `bypassPermissions` | Everything (isolated VMs/containers only) |
@@ -723,9 +723,9 @@ Your **findings persist in files**, not in context. This lets you tackle tasks l
 
 <!-- vertical -->
 
-## Normal Mode vs Plan Mode
+## Auto Mode vs Plan Mode
 
-**Normal mode:** Claude Code reads, edits, and executes immediately.
+**Auto mode** (where sessions start): Claude reads, edits, and runs commands without prompting; a classifier model blocks risky actions first.
 
 ```text
 > Fix the broken import in UserList.tsx
@@ -736,7 +736,7 @@ Good for small, well-defined tasks.
 **Plan mode:** Claude Code creates a plan first, then waits for your approval before executing.
 
 ```text
-> (plan) Refactor the authentication system to use JWT
+> /plan Refactor the authentication system to use JWT
 ```
 
 Good for large, multi-file changes where you want to review the approach first.
@@ -751,8 +751,8 @@ Good for large, multi-file changes where you want to review the approach first.
 <div class="column">
 
 **Enter Plan mode:**
-- Type `(plan)` before your prompt
-- Press `Shift+Tab` to toggle Plan mode
+- Prefix one prompt with `/plan`
+- Or press `Shift+Tab` to cycle: auto → manual → accept edits → plan
 
 You can edit the plan before approving, redirect the approach, or cancel entirely.
 

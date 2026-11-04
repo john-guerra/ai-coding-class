@@ -115,7 +115,7 @@ flowchart LR
 
 ## When NOT to Write a Spec
 
-> "If you could describe the diff in **one sentence**, skip the plan."
+> If the change is a **one-liner**, just ask. If it isn't, plan first.
 
 The same test one altitude up gives you the spec trigger.
 
@@ -127,8 +127,6 @@ The same test one altitude up gives you the spec trigger.
 
 Over-specifying has a cost too: premature implementation detail **propagates your errors downstream**.
 
-<small>Source: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) — Anthropic</small>
-
 <!-- vertical -->
 
 ## Let the Agent Interview You
@@ -136,18 +134,14 @@ Over-specifying has a cost too: premature implementation detail **propagates you
 A blank `SPEC.md` is as hard as a blank page:
 
 ```text
-> I want to build [brief description]. Interview me in
-  detail using the AskUserQuestion tool.
-
-  Ask about technical implementation, UI/UX, edge cases,
-  concerns, and tradeoffs. Don't ask obvious questions,
-  dig into the hard parts I might not have considered.
-
-  Keep interviewing until we've covered everything, then
-  write a complete spec to SPEC.md.
+> I want to add rate limiting to the public API but haven't
+  thought it through yet. Interview me until you could
+  write the spec, then write it to SPEC.md.
 ```
 
-<small>Verbatim from [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) — Anthropic</small>
+Then **start a fresh session** to build from `SPEC.md`: a clean context and a written definition of done.
+
+<small>Prompt verbatim from [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) ("Brainstorm with Claude first") — Anthropic</small>
 
 <!-- vertical -->
 
@@ -270,13 +264,13 @@ The evaluator was the first. **The spec is the second.**
 
 # Explore -> Plan -> Implement -> Commit
 
-> Anthropic's recommended 4-phase development pattern
+> The course's 4-phase pattern for building a feature with Claude Code
 
 <!-- vertical -->
 
 ## The Four Phases
 
-Anthropic recommends structuring every feature as four distinct phases:
+Structure every non-trivial feature as four distinct phases:
 
 <pre class="mermaid">
 %%{init: {'theme': 'default', 'flowchart': {'nodeSpacing': 20, 'rankSpacing': 30}}}%%
@@ -394,7 +388,7 @@ Phase 3: IMPLEMENT -> read plan file, implement step by step
 Phase 4: COMMIT   ->  review changes, commit
 ```
 
-Your findings and plans **persist in files**, not in context. This lets you tackle tasks larger than the 200K token window.
+Your findings and plans **persist in files**, not in context. Even with a 1M-token window, a **focused** context gets better answers.
 
 <!-- vertical -->
 
@@ -421,13 +415,13 @@ Skills and plugins can add more structure — but the pattern starts with you.
 
 # TDD with Claude Code
 
-> "The single highest-leverage thing" — Anthropic Best Practices
+> "Give Claude something it can run that comes back pass or fail." — Anthropic Best Practices
 
 <!-- vertical -->
 
 ## Why TDD Is Critical with AI
 
-Anthropic calls giving Claude verification **"the single highest-leverage thing"** you can do when coding with AI. TDD is the most powerful form of this.
+"Claude stops when the work looks done." TDD gives it a pass/fail check to run itself.
 
 <small>Source: [Best Practices for Claude Code](https://code.claude.com/docs/en/best-practices) — Anthropic</small>
 
@@ -732,13 +726,13 @@ jobs:
             missing tests, and security concerns.
 ```
 
-`anthropics/claude-code-action@v1` is now GA. For security-specific scanning, use `anthropics/claude-code-security-review@v1`.
+With a `prompt:` (automation mode), results go to the **workflow run log** unless the prompt tells Claude to post. Without one, it waits for `@claude` and replies in the PR.
 
 <!-- vertical -->
 
 ## Running Claude Code in CI
 
-Use `claude -p` in your pipeline. **Scope tools with `--allowedTools`:**
+Use `claude -p` in your pipeline. **Pre-approve** what the task needs, **refuse** the rest:
 
 ```yaml
 steps:
@@ -747,10 +741,10 @@ steps:
     run: |
       claude -p "Review the code for issues" \
         --allowedTools "Read,Grep,Glob" \
-        --output-format json
+        --permission-mode dontAsk --output-format json
 ```
 
-Read-only tools prevent Claude from modifying files or running commands in CI.
+`--allowedTools` **pre-approves**; it doesn't restrict. `dontAsk` denies anything else. To remove tools entirely, use `--tools`.
 
 ---
 
@@ -793,11 +787,11 @@ Claude wants to edit a file
 | ------ | ------------- | ----------- |
 | **PreToolUse** | Before a tool executes | Block writes to sensitive files, enforce naming, validate commands |
 | **PostToolUse** | After a tool completes | Auto-format code, run linting, update imports |
-| **Stop** | Before Claude's final response | Validate output, check for todos, ensure tests pass |
+| **Stop** | When Claude finishes responding | Validate output, check for todos, ensure tests pass |
 
 **Exit codes:**
 - `0` = continue (allow the action)
-- `2` = block (prevent the action, show message)
+- `2` = block (prevent the action; **stderr** goes to Claude as the reason)
 
 <!-- vertical -->
 
@@ -811,7 +805,8 @@ Claude wants to edit a file
   "hooks": {
     "PreToolUse": [{
       "matcher": "Edit|Write",
-      "command": "python .claude/hooks/protect-files.py"
+      "hooks": [{ "type": "command",
+        "command": "python .claude/hooks/protect-files.py" }]
     }]
   }
 }
@@ -824,7 +819,7 @@ data = json.loads(sys.stdin.read())
 path = data.get("tool_input", {}).get("file_path", "")
 protected = [".env", "secrets.json", "production.config.js"]
 if any(path.endswith(f) for f in protected):
-    print(f"BLOCKED: {path}"); sys.exit(2)
+    print(f"BLOCKED: {path}", file=sys.stderr); sys.exit(2)
 sys.exit(0)
 ```
 
@@ -840,7 +835,8 @@ sys.exit(0)
     "PostToolUse": [
       {
         "matcher": "Edit|Write",
-        "command": "npx prettier --write $CLAUDE_FILE_PATH"
+        "hooks": [{ "type": "command",
+          "command": "jq -r '.tool_input.file_path' | xargs npx prettier --write" }]
       }
     ]
   }
@@ -969,17 +965,18 @@ wait
 ## Scripting Safety
 
 ```bash
-# Restrict tools -- read-only for review tasks
-claude -p "Review this code" --allowedTools "Read,Grep,Glob"
+# Pre-approve read tools; deny everything else
+claude -p "Review this code" --allowedTools "Read,Grep,Glob" \
+  --permission-mode dontAsk
 
-# Set a timeout
-claude -p "Generate tests" --timeout 120000
+# Cap the run (print mode only)
+claude -p "Generate tests" --max-turns 20 --max-budget-usd 2
 
 # Use a smaller model for quick checks
 claude -p "Quick check" --model sonnet
 ```
 
-**Always scope `--allowedTools`** in automated contexts. Never give full tool access to unattended runs.
+In unattended runs, **pre-approve only what the task needs** and deny the rest. Never use `bypassPermissions` outside a sandbox.
 
 ---
 

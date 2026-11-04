@@ -1,7 +1,7 @@
 # Project 2: Full-Stack Application
 
 **Weight:** 18% of final grade
-**Due:** Week 9
+**Due:** Thursday, November 12, 2026, 11:59 PM PT (Week 10)
 
 ## Objective
 

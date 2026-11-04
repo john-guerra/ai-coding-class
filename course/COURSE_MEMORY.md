@@ -105,13 +105,13 @@ Train master's level CS students to become Silicon Valley-ready software enginee
 | **6** | **IDE-Centric AI Coding** | • **PROJECT 1 DUE**<br>• How IDE AI tools work (architecture pipeline, context collection, indexing)<br>• Code suggestions & tab completion<br>• Inline edit (Cmd+K) & chat panel<br>• Modes: Ask / Write / Agent / Plan<br>• Rules files (AGENTS.md, CLAUDE.md, tool-specific rules)<br>• @ context references<br>• Tool comparison (Antigravity vs Copilot vs Cursor)<br>• **P2 pair formation, Canvas groups** | **PROJECT 1 DUE** 🎯<br>Weekly Quiz 6 | **P1:** Final<br>**P2:** Starts, Form pairs |
 | **7** | **Agile/Scrum + Pair Workflow** | • Agile/Scrum crash course (roles, sprint cycle, ceremonies)<br>• GitHub as scrumboard (Issues, Projects board, labels, milestones)<br>• PRD → sprint backlog (revisiting Weeks 3-4)<br>• Branch-per-issue workflow & code review<br>• Pair workflow (scrum for two, design thinking → backlog)<br>• Partner code review workflow<br>• Async standups for pairs | Weekly Quiz 7 | **P2:** Sprint 1 |
 | **8** | **Advanced IDE AI Features** | • Agent memory & persistent context<br>• MCP servers (connecting AI to external tools)<br>• Browser mode<br>• Mockup-to-code<br>• Debugging with AI<br>• Shared rules files for pairs<br>• P2 sprint workflow | **HW3 DUE:** Context<br>Weekly Quiz 8 | **P2:** Sprint 2 |
-| **9** | **Claude Code Foundations** | • **PROJECT 2 DUE**<br>• How Claude Code works (agentic loop, built-in tools: Read, Edit, Bash, Glob, Grep, WebFetch)<br>• Installation & setup (CLI, VS Code, Desktop)<br>• CLAUDE.md deep dive (@imports, hierarchy, auto-memory, `/init`)<br>• Tool use system & permission model (allowlists, sandboxing)<br>• Context management (`/clear`, `/compact`, checkpoints, `--continue`, `--resume`)<br>• Thinking & planning modes (Plan mode, `Ctrl+G`, extended thinking)<br>• **P3 pair formation** | **PROJECT 2 DUE** 🎯<br>Weekly Quiz 9 | **P2:** Final<br>**P3:** Pair formation & Start |
-| **10** | **Claude Code Workflows & Dev Practices** | • **Spec-driven development** (interview → SPEC.md → plan; spec-first/anchored/as-source; Spec Kit)<br>• Explore → Plan → Implement → Commit workflow<br>• TDD with Claude Code (write failing tests → AI implements → refactor)<br>• Git & GitHub integration (commits, branches, PRs through CC)<br>• CI/CD via Claude Code & GitHub Actions (`claude -p` for PR review)<br>• Visual debugging (screenshots, Chrome extension)<br>• Non-interactive mode & scripting (`claude -p`, JSON output, fan-out patterns) | **HW4 DUE:** CC Workflow & TDD<br>Weekly Quiz 10 | **P3:** Sprint 1 |
+| **9** | **Claude Code Foundations** | • How Claude Code works (agentic loop, built-in tools: Read, Edit, Bash, Glob, Grep, WebFetch)<br>• Installation & setup (CLI, VS Code, Desktop)<br>• CLAUDE.md deep dive (@imports, hierarchy, auto-memory, `/init`)<br>• Tool use system & permission model (allowlists, sandboxing)<br>• Context management (`/clear`, `/compact`, checkpoints, `--continue`, `--resume`)<br>• Thinking & planning modes (Plan mode, `Ctrl+G`, extended thinking)<br>• **P3 pair formation** | Weekly Quiz 9 | **P2:** Final<br>**P3:** Pair formation & Start |
+| **10** | **Claude Code Workflows & Dev Practices** | • **Spec-driven development** (interview → SPEC.md → plan; spec-first/anchored/as-source; Spec Kit)<br>• Explore → Plan → Implement → Commit workflow<br>• TDD with Claude Code (write failing tests → AI implements → refactor)<br>• Git & GitHub integration (commits, branches, PRs through CC)<br>• CI/CD via Claude Code & GitHub Actions (`claude -p` for PR review)<br>• Visual debugging (screenshots, Chrome extension)<br>• Non-interactive mode & scripting (`claude -p`, JSON output, fan-out patterns) | **PROJECT 2 DUE (Thu Nov 12)** 🎯<br>**HW4 DUE:** CC Workflow & TDD<br>Weekly Quiz 10 | **P3:** Sprint 1 |
 | **11** | **Claude Code Extensibility** | • Skills & custom commands (`.claude/skills/`, slash commands)<br>• Hooks (PreToolUse, PostToolUse, Stop — deterministic vs advisory)<br>• MCP servers (Model Context Protocol, `claude mcp add`, databases, Figma, Playwright)<br>• Custom sub-agents (`.claude/agents/`, isolated context, specialized reviewers)<br>• Plugins & plugin marketplace<br>• Parallel sessions & agent teams (writer/reviewer pattern) | Weekly Quiz 11 | **P3:** Sprint 2 |
 | **12** | **Agent Architectures & SDK** | • Agent fundamentals (agent vs workflow, augmented LLM)<br>• Anthropic's 6 agent patterns:<br>&nbsp;&nbsp;- Prompt Chaining, Routing, Parallelization<br>&nbsp;&nbsp;- Orchestrator-Workers, Evaluator-Optimizer, Autonomous<br>• Claude Agent SDK (Python/TypeScript, `query()`, hooks, sessions)<br>• Multi-agent coordination & message passing<br>• Real-world agent examples (parallel Claudes building a C compiler) | **HW5 DUE:** Skill + MCP<br>Weekly Quiz 12 | **P3:** Sprint 3 |
 | **13** | **AI Security & Code Quality** | • Agent safety & evaluation<br>• The security problem (45% of AI code has OWASP vulnerabilities)<br>• The 8-gate security pipeline<br>• Slopsquatting<br>• Ethics & professional responsibility<br>• AI code review automation (Claude Code in GitHub Actions)<br>• Eval awareness & integrity | Weekly Quiz 13 | **P3:** Sprint 4 |
-| **14** | **Production & Course Synthesis** | • Production deployment (CI/CD, Vercel)<br>• Monitoring & observability (Sentry, structured logging)<br>• Cost optimization (prompt caching, model routing)<br>• RAG patterns for codebases<br>• Future of AI engineering<br>• Demo preparation workshop<br>• Meta-reflection & course synthesis | Weekly Quiz 14 | **P3:** Deploy & polish |
-| **Finals** | **Finals Week** | • **PROJECT 3 DUE (Dec 14–20, 2026)**<br>• Optional async demo video submissions | **PROJECT 3 DUE** 🎯 | **P3:** Final |
+| **14** | **Production & Course Synthesis** | • Production deployment (CI/CD, Vercel)<br>• Monitoring & observability (Sentry, structured logging)<br>• Cost optimization (prompt caching, model routing)<br>• RAG patterns for codebases<br>• Future of AI engineering<br>• Demo preparation workshop<br>• Meta-reflection & course synthesis | **P3 PROPOSAL DUE (Tue Dec 8)**<br>Weekly Quiz 14 | **P3:** Deploy & polish |
+| **Finals** | **Finals Week** | • **PROJECT 3 DUE (Tue Dec 15, 2026)**<br>• Optional async demo video submissions | **PROJECT 3 DUE** 🎯 | **P3:** Final |
 
 ---
 
@@ -319,7 +319,7 @@ Students must submit a **single PDF/document** containing:
 
 ---
 
-### Project 3: Production Application with Claude Code Mastery (19%) - Due Finals Week (Dec 14–20, 2026)
+### Project 3: Production Application with Claude Code Mastery (19%) - Due Tue Dec 15, 2026 (finals week)
 
 **Objective:** Build production-grade deployed application demonstrating mastery of Claude Code extensibility (W10-W14)
 
@@ -1496,10 +1496,11 @@ Track changes semester-to-semester:
 - **Week 5:** HW1 due Mon Oct 5 (Prompt Pairs, Proven); HW2 due (Mom Test)
 - **Week 6:** Project 1 due, P2 pairs formed
 - **Week 8:** HW3 due (Context Engineering)
-- **Week 9:** Project 2 due, P3 pair formation
-- **Week 10:** HW4 due (Claude Code Workflow & TDD)
+- **Week 9:** P3 pair formation
+- **Week 10:** Project 2 due (Thu Nov 12), HW4 due (Claude Code Workflow & TDD)
 - **Week 12:** HW5 due (Custom Skill + MCP Integration)
-- **Finals Week (Dec 14–20):** Project 3 due
+- **Week 14:** P3 Proposal due (Tue Dec 8)
+- **Finals Week (Dec 14–20):** Project 3 due Tue Dec 15
 
 ### Assessment Summary
 | Component | Weight | Count |

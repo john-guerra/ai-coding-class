@@ -1,7 +1,8 @@
 # Project 3: Production Application with Claude Code Mastery
 
 **Weight:** 19% of final grade | **Points:** 200
-**Due:** Finals Week — December 14–20, 2026
+**Due:** Tuesday, December 15, 2026, 11:59 PM PT (finals week)
+**P3 Proposal due:** Tuesday, December 8, 2026, 11:59 PM PT
 
 ## Objective
 

@@ -19,7 +19,7 @@
 
 ## Quiz Instructions
 
-This quiz assesses your understanding of Claude Code extensibility concepts covered in Week 11 lectures and readings.
+This quiz assesses your understanding of the Week 11 required readings on Claude Code extensibility.
 
 **Instructions:**
 - **Time Limit:** 15 minutes
@@ -27,21 +27,19 @@ This quiz assesses your understanding of Claude Code extensibility concepts cove
 - **Attempts:** One attempt only
 
 **Topics Covered:**
-- Skills vs custom commands (.claude/skills/)
-- disable-model-invocation and sharing skills
-- Hooks lifecycle (PreToolUse, PostToolUse, Stop)
+- Skills vs CLAUDE.md (.claude/skills/)
+- disable-model-invocation
+- Hook events (PreToolUse, PostToolUse, Stop)
 - Hook exit codes and deterministic enforcement
 - Hooks vs CLAUDE.md (deterministic vs advisory)
 - MCP (Model Context Protocol) architecture and setup
 - .mcp.json for team sharing
-- Tool Search auto-activation
+- MCP Tool Search
 - Custom sub-agents (.claude/agents/) and isolation
 - Sub-agents vs skills
 - Parallel development with worktrees (--worktree)
-- Agent Teams (experimental)
-- C.L.E.A.R. framework for AI code review
-- AI-specific code review pitfalls
-- Writer/Reviewer pattern
+- Plugins
+- Hallucinated APIs
 
 **Academic Integrity:** This is an individual assessment. Do not use AI assistants to answer questions. Questions are designed to test your understanding, not your ability to look up answers.
 
@@ -58,10 +56,10 @@ This quiz assesses your understanding of Claude Code extensibility concepts cove
 
 What is the key difference between putting instructions in CLAUDE.md versus creating a skill file in `.claude/skills/`?
 
-- A) CLAUDE.md is for JavaScript projects and skills are for Python projects
-- B) CLAUDE.md is loaded automatically every session for universal project context, while skills are loaded on demand for specific task workflows
-- C) Skills are more reliable than CLAUDE.md because they use a different AI model
-- D) There is no difference — both are loaded every session and serve the same purpose
+- A) CLAUDE.md is read only when you run /init to scaffold a project, while skills are re-read on every tool call so their rules are never dropped mid-task
+- B) Skills are compiled into deterministic scripts the first time they run, so they behave identically every time, while CLAUDE.md is reinterpreted by the model
+- C) There is no real difference: both are concatenated into the system prompt at startup; skills just split a long CLAUDE.md into files
+- D) CLAUDE.md is loaded automatically every session for universal project context, while skills are loaded on demand for specific task workflows
 
 ---
 
@@ -70,21 +68,21 @@ What is the key difference between putting instructions in CLAUDE.md versus crea
 
 A skill file includes `disable-model-invocation: true` in its frontmatter. What does this do?
 
-- A) It prevents Claude Code from using any AI model when executing the skill
-- B) It ensures the skill can only be triggered by typing the slash command manually — Claude will never auto-invoke it based on prompt matching
-- C) It disables the skill entirely until the setting is removed
-- D) It prevents other team members from using the skill
+- A) It ensures the skill can only be triggered by typing the slash command manually — Claude will never auto-invoke it based on prompt matching
+- B) It stops the skill from calling the model at all, so its numbered steps run as a plain shell script, which suits fast, token-free tasks like formatting
+- C) It disables the skill for the current session only; Claude Code re-enables it automatically after a restart or when /clear resets the conversation
+- D) It hides the skill from teammates who clone the repo, so only the person who wrote it sees it in their slash-command menu and can run it locally
 
 ---
 
-#### Q3: Hook Lifecycle Events (1 point)
+#### Q3: Hook Events (1 point)
 **Type:** Multiple Choice
 
-Claude Code hooks can run at three lifecycle points. Which of the following correctly lists all three?
+Claude Code has many hook events. Which list names three real ones?
 
 - A) BeforeEdit, AfterEdit, OnSave
-- B) PreToolUse, PostToolUse, Stop
-- C) OnStart, OnEdit, OnCommit
+- B) OnStart, OnEdit, OnCommit
+- C) PreToolUse, PostToolUse, Stop
 - D) Init, Execute, Cleanup
 
 ---
@@ -92,12 +90,12 @@ Claude Code hooks can run at three lifecycle points. Which of the following corr
 #### Q4: Hook Exit Codes (1 point)
 **Type:** Multiple Choice
 
-In a Claude Code hook script, what does exit code 2 mean?
+In a PreToolUse hook script, what does exit code 2 mean?
 
-- A) The hook encountered a fatal error and Claude Code should terminate
-- B) The hook succeeded and Claude should proceed with the next step
-- C) The tool call is blocked, and the hook's stdout is sent back to Claude as feedback explaining why
-- D) The hook timed out and should be retried
+- A) The hook hit a fatal error, so Claude Code ends the whole session and discards any edits not yet committed
+- B) The hook passed with warnings: the tool call runs, and the warning goes only to the debug log
+- C) The tool call is blocked, and the hook's stderr is sent back to Claude as feedback explaining why
+- D) The hook timed out, so Claude Code waits a short backoff and reruns it up to three times before skipping it
 
 ---
 
@@ -106,10 +104,10 @@ In a Claude Code hook script, what does exit code 2 mean?
 
 Your team wants Claude Code to directly query your PostgreSQL database during development. Using MCP, what is the correct architecture?
 
-- A) Claude Code reads the database connection string from CLAUDE.md and connects directly to PostgreSQL
-- B) Claude Code (MCP Client) sends a request to a PostgreSQL MCP Server, which queries the database and returns results through the MCP protocol
-- C) You export the database to a JSON file and add it to Claude Code's context window
-- D) Claude Code uses a special SQL tool that's built into its core tool set
+- A) Claude Code reads the connection string from CLAUDE.md, opens its own database driver connection, and runs the SQL through its built-in Read tool
+- B) You export the schema and rows to a JSON snapshot that the MCP config points to, and Claude Code loads that snapshot into context at startup
+- C) Claude Code's built-in Database tool connects with the DATABASE_URL in .mcp.json, so PostgreSQL needs no separate server process
+- D) Claude Code, as the MCP host, sends requests to a PostgreSQL MCP server, which queries the database and returns results over MCP
 
 ---
 
@@ -118,10 +116,10 @@ Your team wants Claude Code to directly query your PostgreSQL database during de
 
 You want to ensure that Prettier always runs after Claude Code edits a file — no exceptions. Should you use CLAUDE.md or a hook?
 
-- A) CLAUDE.md, because it's loaded every session and Claude will always see the instruction
-- B) A hook, because hooks are deterministic (always execute) while CLAUDE.md instructions are advisory (Claude might forget)
-- C) Either approach works equally well — both guarantee execution
-- D) Neither — Prettier should be configured in your IDE settings instead
+- A) A hook, because hooks are deterministic (always execute) while CLAUDE.md instructions are advisory (Claude might forget)
+- B) CLAUDE.md, because its instructions are re-injected after every tool call, so Claude re-reads the rule before each edit
+- C) Either works, since Claude Code converts imperative CLAUDE.md lines like "always run X" into hooks when it loads the file
+- D) Neither, because Claude Code's Edit tool already applies the project's Prettier config on every write it makes
 
 ---
 
@@ -134,70 +132,70 @@ You want to ensure that Prettier always runs after Claude Code edits a file — 
 
 Your P3 team has two members, and you want both to have the same MCP server connections. What is the correct approach?
 
-- A) Each team member runs `claude mcp add` independently with their own settings
-- B) Commit a `.mcp.json` file to the repo with shared MCP server configurations — every team member automatically gets the same connections
-- C) Add all MCP server configurations to CLAUDE.md so Claude remembers them
-- D) Share a screenshot of your MCP settings in the team Slack channel
+- A) Each member runs `claude mcp add` with the default local scope, which syncs the server entry to teammates through their Anthropic account login
+- B) Commit a `.mcp.json` file with the shared MCP server configurations — each teammate approves the project servers once, then gets the same connections
+- C) Add the server configurations to CLAUDE.md, since Claude Code parses any mcpServers block it finds there and starts those servers when it launches
+- D) Commit your `~/.claude.json` to the repo root, since Claude Code reads that user-level file from the project directory for every teammate who clones it
 
 ---
 
 #### Q8: Tool Search (2 points)
 **Type:** Multiple Choice
 
-You've connected 15 MCP servers to Claude Code, and you notice the context window is filling up with tool definitions. What happens automatically?
+You've connected 15 MCP servers with hundreds of tools. With default settings, how does Claude Code keep their definitions from filling the context window?
 
-- A) Claude Code disconnects the least-used MCP servers to save context space
-- B) Claude Code activates Tool Search, which indexes tool definitions separately and only loads relevant tools into context on demand
-- C) Claude Code compresses all tool definitions into a single summary
-- D) Nothing — you must manually remove MCP servers to free context space
+- A) Claude Code disconnects the least recently used MCP servers once their definitions pass 10% of the window, then reconnects on request
+- B) Claude Code summarizes each server's tools into one compressed description, and expands a server's full tool list only after you approve it
+- C) Nothing is automatic: every connected tool definition is always loaded, so you must run /mcp and disable servers by hand to reclaim context
+- D) Tool Search defers MCP tool definitions: only tool names load at session start, and Claude searches for and loads full definitions on demand
 
 ---
 
 #### Q9: Sub-agents vs Skills (2 points)
 **Type:** Multiple Choice
 
-You want to create a security reviewer that analyzes code for vulnerabilities. Should you create a skill or a sub-agent?
+You want a security reviewer that explores the codebase for vulnerabilities without filling your main conversation with everything it reads along the way. Should you create a skill or a sub-agent?
 
-- A) A skill, because security review is a simple, well-defined task with fixed steps
-- B) A sub-agent, because security review is open-ended analysis that benefits from an isolated context window and its own worktree
-- C) Neither — security review should only be done by humans, not AI
-- D) A skill, because sub-agents can only be used for writing code, not reviewing it
-
----
-
-#### Q10: Worktree Parallel Pattern (2 points)
-**Type:** Multiple Choice
-
-You're unsure whether to implement caching with Redis or an in-memory LRU cache. Which parallel development pattern is most appropriate?
-
-- A) Multiple terminals — run two agents on unrelated features
-- B) Competitive solutions — run two agents implementing the same feature with different approaches, then compare and choose the better one
-- C) Background orchestration — run one agent in the background while you work on something else
-- D) Specialist sub-agents — use a security reviewer and a test writer in parallel
+- A) A sub-agent, because it runs in its own context window, so its exploration stays out of your main conversation and only its findings come back
+- B) A skill, because skills run in a sandboxed copy of the repository, so the reviewer can't accidentally modify any files while it scans the code
+- C) Neither, because Claude Code's permission system blocks the model from reading auth files, so an AI reviewer can't see the risky code
+- D) A skill, because sub-agents can only read files inside .claude/agents/, so a sub-agent could never open the source code it is meant to review
 
 ---
 
-#### Q11: C.L.E.A.R. Framework (1 point)
+#### Q10: Parallel Sessions with Worktrees (2 points)
 **Type:** Multiple Choice
 
-What does the "R" in the C.L.E.A.R. code review framework stand for?
+You're unsure whether to implement caching with Redis or an in-memory LRU cache, and you want to try both before choosing. What setup lets two Claude Code sessions build both versions without their edits colliding?
 
-- A) Readability — Is the code easy to read and understand?
-- B) Refactoring — Does the code need to be refactored?
-- C) Risk — Are there security issues, performance concerns, or data exposure risks?
-- D) Reusability — Can the code be reused in other parts of the project?
+- A) Run two sessions in the same checkout on one branch, so each one sees the other's edits as they happen and can build on them
+- B) Run one session with both approaches in a single prompt; Claude Code forks the conversation and auto-merges whichever version passes tests
+- C) Start each session with `claude --worktree <name>`, so each gets its own copy of the files on its own branch, then compare the two branches
+- D) Ask two sub-agents to debate the two designs in one shared context window until they agree, then let the main session write the winner
 
 ---
 
-#### Q12: AI Code Review Statistics (2 points)
+#### Q11: Plugins (1 point)
 **Type:** Multiple Choice
 
-Research on AI-generated code has found specific security concerns. According to the ClackyAI study discussed in the slides, which of the following is true?
+Your team has two skills, a sub-agent and a PostToolUse hook that work well in your repo. Another team wants the same setup in their projects. What does packaging them as a plugin add?
 
-- A) AI-generated code has fewer security issues than human-written code because AI follows best practices
-- B) AI-generated code has 1.57x more security issues overall, including 2.74x more cross-site scripting vulnerabilities
-- C) AI-generated code has the same security profile as human-written code
-- D) AI-generated code is only vulnerable to SQL injection, not other attack types
+- A) Plugins are required before skills or hooks run at all; without a `.claude-plugin/plugin.json` manifest, Claude Code ignores the `.claude/` folder
+- B) It bundles the skills, sub-agent and hook into one unit the other team can install with one command and update from a marketplace
+- C) It compiles the skills and hook into a single binary extension, so they run outside the model and use no tokens in any session
+- D) It converts the hook into a skill so Claude decides when to run it, since plugins can only contain skills and sub-agents, not hooks
+
+---
+
+#### Q12: Sub-agent Isolation (2 points)
+**Type:** Multiple Choice
+
+You define a custom sub-agent in `.claude/agents/` that applies refactors across many files, and you plan to run several at once. By default, where does each one edit files, and how do you keep their edits from colliding?
+
+- A) Each sub-agent automatically gets a temporary git worktree, so parallel edits never collide and no frontmatter setting is needed
+- B) It edits in the main conversation's working directory; add `isolation: worktree` to its frontmatter so each run gets its own worktree
+- C) It edits a sandboxed in-memory copy of the repo, and Claude Code writes the changes back only after you approve the final diff
+- D) It edits under `.claude/agents/` only, so you must copy source files there first and set `cwd:` in its frontmatter to point back
 
 ---
 
@@ -210,10 +208,10 @@ Research on AI-generated code has found specific security concerns. According to
 
 Your team has three requirements: (1) enforce that all TypeScript files use semicolons, (2) provide a standardized workflow for creating new API routes, and (3) prevent any edits to the production database migration files. Which combination of extension points should you use?
 
-- A) Put all three in CLAUDE.md — it handles everything
-- B) Hook (PostToolUse → run linter), Skill (add-api-route.md workflow), Hook (PreToolUse → block migration edits with exit code 2)
-- C) Three separate skills, one for each requirement
-- D) Three separate sub-agents, one for each requirement
+- A) Hook (PostToolUse → run linter), Skill (add-api-route workflow), Hook (PreToolUse → block migration edits with exit code 2)
+- B) CLAUDE.md for all three — Claude Code turns rules marked MUST into blocking checks, so each is enforced on every edit
+- C) Skills for all three — skills with disable-model-invocation: true run on every edit, so each rule fires without Claude choosing to
+- D) Sub-agents for all three — a linter agent, a routes agent, and a migrations guard, each in its own worktree so none of them conflict
 
 ---
 
@@ -222,22 +220,22 @@ Your team has three requirements: (1) enforce that all TypeScript files use semi
 
 Your P3 pair is starting Sprint 2. You have 12 issues on your scrumboard. What is the recommended approach for parallel development with Claude Code?
 
-- A) One person runs Claude Code while the other watches and reviews the output
-- B) Each teammate picks 6 issues and works through them sequentially, one at a time, in a single Claude Code session
-- C) Each teammate uses `claude --worktree` to work on their assigned issues in parallel, with each worktree on its own branch, merging via PRs
-- D) Both teammates share a single Claude Code session and take turns typing prompts
+- A) One person drives Claude Code while the other reviews its output live, because two sessions in one repo corrupt the shared .claude/ session state
+- B) Each teammate takes 6 issues and runs them in one session, since Claude Code allows only one active session per git repo
+- C) Both teammates prompt one shared Claude Code session, since Claude Code merges two users' prompts into a single plan covering all 12 issues
+- D) Each teammate uses `claude --worktree` to work on their assigned issues in parallel, with each worktree on its own branch, merging via PRs
 
 ---
 
 #### Q15: Hallucinated APIs (1 point)
 **Type:** Multiple Choice
 
-Claude Code generates code that calls `response.safeParseJSON()`, a method that doesn't exist on the Response object. According to the discussion in the slides, why are hallucinated APIs considered "the least dangerous" type of hallucination?
+Claude Code generates code that calls `response.safeParseJSON()`, a method that doesn't exist on the Response object. Why are hallucinated APIs often called "the least dangerous" kind of hallucination?
 
-- A) Because hallucinated APIs are always caught by the AI's self-review before you see them
+- A) Because Claude Code runs its output in a sandbox before showing it, so calls to missing methods are filtered out
 - B) Because they cause immediate, visible errors (the code won't compile or run), making them easy to catch
-- C) Because hallucinated APIs only occur in test code, never in production code
-- D) Because modern linters automatically fix hallucinated API calls
+- C) Because hallucinated APIs mostly appear in test files, which never ship, so a fake method can't reach users
+- D) Because TypeScript and ESLint auto-insert a stub for any unknown method, so the code runs while you fix it
 
 ---
 

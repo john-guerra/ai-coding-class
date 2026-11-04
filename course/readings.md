@@ -315,6 +315,8 @@ All URLs have been verified as of January 2026.
 | Hooks | Deterministic automation at lifecycle points | https://code.claude.com/docs/en/hooks |
 | MCP Servers | Connecting external tools and data | https://code.claude.com/docs/en/mcp |
 | Sub-agents | Custom agent definitions (.claude/agents/) | https://code.claude.com/docs/en/sub-agents |
+| Worktrees | Parallel sessions with `--worktree` and sub-agent isolation | https://code.claude.com/docs/en/worktrees |
+| Plugins | Packaging skills, agents, hooks and MCP servers as one unit | https://code.claude.com/docs/en/plugins |
 
 **MCP Protocol**
 | Resource | Description | URL |
@@ -327,7 +329,6 @@ All URLs have been verified as of January 2026.
 | Resource | Description | URL |
 |----------|-------------|-----|
 | Playwright MCP Server | Browser testing via MCP | https://github.com/microsoft/playwright-mcp |
-| Claude Code Plugins | Plugin marketplace and community extensions | https://code.claude.com/docs/en/plugins |
 
 ---
 
@@ -485,7 +486,7 @@ All URLs have been verified as of January 2026.
 | 8 | Advanced IDE AI Features | P2 from Zero handout, MCP intro + architecture, Antigravity browser docs, debugging guides |
 | 9 | Claude Code Foundations | Claude Code docs, Skilljar (Intro, Setup, Context), CLAUDE.md, context management |
 | 10 | Claude Code Workflows & Dev Practices | Skilljar (Custom Commands, GitHub), spec-driven development (best-practices, harness design, Böckeler), TDD frameworks, GitHub Actions, CI/CD |
-| 11 | Claude Code Extensibility | Skilljar (MCP, Hooks, SDK), Skills, Hooks, MCP, Sub-agents |
+| 11 | Claude Code Extensibility | Skilljar (MCP, Hooks, SDK), Skills, Hooks, MCP, Sub-agents, Worktrees, Plugins |
 | 12 | Agent Architectures & SDK | Building Effective Agents, Agent SDK docs, tool use, multi-agent patterns |
 | 13 | AI Security & Code Quality | OWASP, OpenSSF guide, eval frameworks, AI code review, agent safety |
 | 14 | Production & Course Synthesis | Prompt caching, deployment, harness design, RAG, long-running agents |

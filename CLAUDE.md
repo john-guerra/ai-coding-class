@@ -135,10 +135,11 @@ Two MCP servers are configured for this project in `.mcp.json` (repo root; they 
 - `canvas_list_quizzes` — list all quizzes in a course
 - `canvas_update_quiz_question` — update existing quiz questions
 - `canvas_create_rubric` — create a rubric and associate it with an assignment for grading
-- `canvas_update_assignment` — update assignment fields not supported by `canvas-lms` (e.g. `assignment_group_id`, `position`)
+- `canvas_update_assignment` — update assignment fields not supported by `canvas-lms` (e.g. `assignment_group_id`, `position`, `group_category_id`)
 - `canvas_list_group_categories` — list all group categories (group sets) in a course
 - `canvas_create_group` — create a group inside a group category (group set)
 - `canvas_update_group` — update an existing group (e.g. rename it)
+- `canvas_list_groups` — list the groups in a group set, with each group's members
 - `canvas_list_course_users` — look up enrolled users (and their Canvas user IDs) by name
 - `canvas_list_quiz_submissions` — read per-student moderation state (`extra_time`, `extra_attempts`)
 - `canvas_set_quiz_extension` — grant extra time/attempts on a quiz (the API behind *Moderate This Quiz*)

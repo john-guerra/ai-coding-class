@@ -527,6 +527,29 @@ server.tool(
   }
 );
 
+// --- Tool: List Groups (with members) ---
+server.tool(
+  "canvas_list_groups",
+  "List the groups in a group category (group set), with each group's members",
+  {
+    group_category_id: z.string().describe("Group category (group set) ID"),
+  },
+  async ({ group_category_id }) => {
+    const groups = await canvas("GET", `/group_categories/${group_category_id}/groups?per_page=100`);
+    const result = await Promise.all(groups.map(async (g) => {
+      const users = await canvas("GET", `/groups/${g.id}/users?per_page=100`);
+      return {
+        id: g.id,
+        name: g.name,
+        members_count: g.members_count,
+        max_membership: g.max_membership,
+        members: users.map((u) => ({ id: u.id, name: u.name, sortable_name: u.sortable_name })),
+      };
+    }));
+    return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] };
+  }
+);
+
 // --- Tool: Update Assignment (extras) ---
 server.tool(
   "canvas_update_assignment",
@@ -538,13 +561,15 @@ server.tool(
     assignment_group_id: z.number().optional().describe("Assignment group ID to move the assignment into"),
     name: z.string().optional().describe("Assignment name"),
     position: z.number().optional().describe("Position within the assignment group"),
+    group_category_id: z.number().optional().describe("Group set ID that makes this a group assignment"),
   },
-  async ({ section, course_id, assignment_id, assignment_group_id, name, position }) => {
+  async ({ section, course_id, assignment_id, assignment_group_id, name, position, group_category_id }) => {
     course_id = resolveCourse({ section, course_id });
     const assignment = {};
     if (assignment_group_id != null) assignment.assignment_group_id = assignment_group_id;
     if (name != null) assignment.name = name;
     if (position != null) assignment.position = position;
+    if (group_category_id != null) assignment.group_category_id = group_category_id;
     const result = await canvas("PUT", `/courses/${course_id}/assignments/${assignment_id}`, { assignment });
     return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] };
   }

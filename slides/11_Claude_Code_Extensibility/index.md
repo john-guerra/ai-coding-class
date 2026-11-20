@@ -61,6 +61,8 @@ revealOptions:
 
 ## This Week: Extensibility & Parallel Work
 
+<!-- .slide: class="dense" -->
+
 **Today's focus: making Claude Code do what you need**
 
 - **Skills** -- reusable slash commands for your team
@@ -533,15 +535,21 @@ Each sub-agent has its own **instructions, constraints, and context window**. Th
 
 <!-- .slide: class="dense" -->
 
-Sub-agent files live in `.claude/agents/` with YAML frontmatter: `name` and `description` are required; `isolation` is optional.
+`.claude/agents/security-reviewer.md` — frontmatter `name` and `description` are required; `isolation` is optional.
 
-Example: `security-reviewer.md` with `name: security-reviewer`, a `description` of when to use it, and `isolation: worktree`
+<pre><code class="yaml">---​
+name: security-reviewer
+description: "Use after changes to auth, input handling, or dependencies."
+isolation: worktree
+---​
 
-The body contains the role, instructions, and output format:
+Role: Review code for security vulnerabilities.
 
-- **Role:** Review code for security vulnerabilities
-- **Instructions:** Check for SQL injection, XSS, CSRF, input validation, hardcoded secrets, dependency CVEs
-- **Output:** Checklist with severity ratings (HIGH/MED/LOW)
+Instructions: Check for SQL injection, XSS, CSRF, input validation,
+hardcoded secrets, dependency CVEs.
+
+Output: Checklist with severity ratings (HIGH/MED/LOW).
+</code></pre>
 
 Sub-agents get their own context window and can operate in an isolated worktree.
 
@@ -734,6 +742,8 @@ One session is the **team lead**; each teammate has an **independent context win
 
 ## Why AI Code Review Is Different
 
+<!-- .slide: class="dense" -->
+
 AI-generated code has **specific failure patterns** that human code doesn't:
 
 **Research findings (ClackyAI study):**
@@ -833,6 +843,12 @@ Including a "% AI-generated" field helps reviewers know where to focus their att
 .mcp.json                   Shared MCP server config
 CLAUDE.md                   Project context & conventions
 ```
+
+Every piece from today lives in the repo, so the whole team shares it.
+
+<!-- vertical -->
+
+## Putting It All Together: The Workflow
 
 **The full workflow:**
 1. Pick issue from scrumboard

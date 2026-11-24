@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   slides:
-    name: Build slides & run title-slide tests
+    name: Build slides & run slide tests (title + overflow)
     runs-on: ubuntu-latest
     defaults:
       run:

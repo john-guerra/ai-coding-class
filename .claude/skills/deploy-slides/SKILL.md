@@ -48,6 +48,12 @@ Check that the build succeeded:
 npm run deploy
 ```
 
+`npm run deploy` first runs `predeploy` (`npm test && npm run build`): the Playwright
+title-slide and overflow tests must pass, and `dist/` is rebuilt, before rsync runs. If the
+overflow test fails, **stop and report** the listed slides (deck, `#/h/v`, px over) — fix them
+per the `slide-layout` skill; never add entries to `KNOWN_OVERFLOWS` in
+`slides/tests/overflow.spec.ts` to get a deploy through without the user's approval.
+
 Report the rsync summary (files transferred, bytes sent).
 
 ### Step 5: Confirm deployment

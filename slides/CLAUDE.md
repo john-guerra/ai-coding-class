@@ -71,3 +71,18 @@ A long single-line command gets cut off at the right edge of a code block. A `<!
 style after a fence lands on `<pre>`, but `<code>` keeps `white-space: pre`. Use raw HTML instead:
 `<pre><code class="language-bat" style="white-space: pre-wrap;">…</code></pre>` (escape `&` as `&amp;`).
 Wrapping is visual only, so copy-paste still gives one line.
+
+## Tests (Playwright)
+
+`npm test` runs `tests/title-slides.spec.ts` and `tests/overflow.spec.ts` against the reveal-md
+server on port 1948 (reused if `npm run serve` is already running). CI runs them on every push/PR,
+and `npm run deploy` runs them first via `predeploy`.
+
+- The overflow test calls `window.measureOverflow()` from `js/overflow-check.js` — the same rule as
+  Shift+O — so change the rule there, not in the test.
+- A slide fails if it overflows by more than 4px. `KNOWN_OVERFLOWS` is a shrink-only ratchet
+  (keyed `deck::heading`): remove entries when fixed; don't add new ones to dodge a failure.
+- `OVERFLOW_STRICT=1 npx playwright test tests/overflow.spec.ts -g "<deck>"` ignores the
+  allowlist — use it to confirm a fix.
+- Playwright is fine here: the CLAUDE.md "use claude-in-chrome" rule is for interactive checks,
+  not for these unattended tests.

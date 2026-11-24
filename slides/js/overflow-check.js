@@ -4,7 +4,10 @@
 var _overflowCheck = /[?&]overflow/.test(window.location.search);
 var _overflowActive = false;
 
-function checkOverflow() {
+// Pure measurement: returns the overflowing slides without touching styles.
+// Shared by the Shift+O tool below and by slides/tests/overflow.spec.ts, so
+// the in-browser check and the automated test always use the same rule.
+function measureOverflow() {
   var configHeight = Reveal.getConfig().height;
   var slides = Reveal.getSlides();
 
@@ -21,10 +24,6 @@ function checkOverflow() {
   slides.forEach(function (slide) {
     var overflow = slide.scrollHeight - configHeight;
     if (overflow > 0) {
-      slide.style.outline = '3px solid red';
-      slide.style.outlineOffset = '-3px';
-      slide.style.background = 'rgba(255, 0, 0, 0.05)';
-
       var indices = Reveal.getIndices(slide);
       var heading = slide.querySelector('h1, h2, h3, h4, h5, h6');
       results.push({
@@ -39,6 +38,23 @@ function checkOverflow() {
   // Restore original display values
   allSections.forEach(function (s, i) {
     s.style.display = origDisplay[i];
+  });
+
+  return { total: slides.length, results: results };
+}
+window.measureOverflow = measureOverflow;
+
+function checkOverflow() {
+  var measured = measureOverflow();
+  var results = measured.results;
+  var slides = Reveal.getSlides();
+
+  results.forEach(function (r) {
+    var slide = Reveal.getSlide(r.h, r.v);
+    if (!slide) return;
+    slide.style.outline = '3px solid red';
+    slide.style.outlineOffset = '-3px';
+    slide.style.background = 'rgba(255, 0, 0, 0.05)';
   });
 
   if (results.length > 0) {

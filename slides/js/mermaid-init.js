@@ -90,8 +90,14 @@ Reveal.on('ready', function() {
         Promise.resolve(mermaid.render(id, source)).then(function (res) {
           el.innerHTML = res.svg;
           if (res.bindFunctions) res.bindFunctions(el);
-        }).catch(function () {});
-      } catch (e) { /* leave source text as fallback */ }
+        }).catch(function () {}).then(function () {
+          // Settled (rendered or failed): lets tests wait before measuring.
+          el.setAttribute('data-mermaid-done', 'true');
+        });
+      } catch (e) {
+        /* leave source text as fallback */
+        el.setAttribute('data-mermaid-done', 'true');
+      }
     });
   }
 });

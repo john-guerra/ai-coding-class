@@ -218,4 +218,3 @@ Use `/sync-course` skill to verify all artifacts are in sync.
 
 Unless of course you are writing a message that requires a different format.
 
-

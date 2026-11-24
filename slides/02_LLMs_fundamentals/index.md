@@ -891,6 +891,9 @@ Write tests for new functions
 
 <!-- .slide: class="dense" -->
 
+<div class="columns">
+<div class="column">
+
 **Optional Deep Dives:**
 
 - Karpathy: "Let's Build GPT" — https://karpathy.ai/zero-to-hero.html
@@ -901,10 +904,16 @@ Write tests for new functions
 - "LLM Hallucinations in Practical Code Generation"
 - "Why Language Models Hallucinate"
 
+</div>
+<div class="column">
+
 **Tools to Explore:**
 
 - Tiktokenizer: https://tiktokenizer.vercel.app/
 - Embedding Projector: https://projector.tensorflow.org/
+
+</div>
+</div>
 
 ---
 

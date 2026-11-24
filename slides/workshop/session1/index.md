@@ -187,6 +187,8 @@ Code tokenizes *differently* than prose — indentation, brackets, camelCase all
 
 <!-- vertical -->
 
+<!-- .slide: class="dense" -->
+
 ## From Raw Completion to Assistant
 
 A base model just *continues* text. Two tricks turn it into an assistant:

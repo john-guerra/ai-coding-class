@@ -472,6 +472,8 @@ Speed comes from **fast iteration**, not getting it right the first time.
 
 <!-- vertical -->
 
+<!-- .slide: class="dense" -->
+
 ## Next Week: IDE-Centric AI Coding
 
 **Week 6 -- Project 1 Due + New Harness**

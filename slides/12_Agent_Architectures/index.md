@@ -133,12 +133,14 @@ This is the most important distinction in this lecture.
 
 <!-- vertical -->
 
+<!-- .slide: class="dense" -->
+
 ## Pattern 1: Prompt Chaining
 
 Sequential processing with **quality gates** between steps.
 
 <pre class="mermaid">
-%%{init: {'theme': 'default', 'flowchart': {'nodeSpacing': 20, 'rankSpacing': 30}}}%%
+%%{init: {'theme': 'default', 'flowchart': {'nodeSpacing': 15, 'rankSpacing': 20}}}%%
 flowchart LR
     S1["Step 1 (LLM)"] --> G1{"Gate: Pass?"}
     G1 --> S2["Step 2 (LLM)"]
@@ -146,14 +148,23 @@ flowchart LR
     G2 --> S3["Step 3 (LLM)"]
 </pre>
 
+<div class="columns">
+<div class="column">
+
 **How it works:**
 - Break a task into sequential subtasks
 - Each step's output feeds the next step's input
 - Quality gates between steps catch errors early
 
+</div>
+<div class="column">
+
 **Example:** Generate code -> Validate syntax -> Write tests -> Verify tests pass
 
 **When to use:** Tasks that decompose into fixed, dependent steps.
+
+</div>
+</div>
 
 <!-- vertical -->
 
@@ -161,22 +172,31 @@ flowchart LR
 
 Classify input, then dispatch to a **specialized handler**.
 
+<div class="columns">
+<div class="column">
+
 <pre class="mermaid">
 %%{init: {'theme': 'default', 'flowchart': {'nodeSpacing': 20, 'rankSpacing': 30}}}%%
-flowchart TD
+flowchart LR
     C["Classifier (LLM)"] --> CT["Code Tasks"]
     C --> DT["Debug Tasks"]
     C --> DO["Docs Tasks"]
 </pre>
+
+**When to use:** Inputs vary widely and benefit from specialization.
+
+</div>
+<div class="column">
 
 **How it works:**
 - A classifier LLM categorizes the input
 - Routes to specialized prompts, tools, or models
 - Each handler is optimized for its category
 
-**Example:** Customer support -- route billing questions to billing agent, technical questions to tech agent.
+</div>
+</div>
 
-**When to use:** Inputs vary widely and benefit from specialization.
+**Example:** Customer support -- route billing questions to billing agent, technical questions to tech agent.
 
 <!-- vertical -->
 
@@ -187,8 +207,8 @@ flowchart TD
 Run independent subtasks **simultaneously** for speed or diversity.
 
 <pre class="mermaid">
-%%{init: {'theme': 'default', 'flowchart': {'nodeSpacing': 20, 'rankSpacing': 30}}}%%
-flowchart TD
+%%{init: {'theme': 'default', 'flowchart': {'nodeSpacing': 15, 'rankSpacing': 30}}}%%
+flowchart LR
     A["Sub-task A"] --> AG["Aggregator"]
     B["Sub-task B"] --> AG
 </pre>
@@ -315,6 +335,8 @@ flowchart LR
 
 <!-- vertical -->
 
+<!-- .slide: class="dense" -->
+
 ## What Is the Agent SDK?
 
 The Claude Agent SDK lets you **build your own agents** programmatically.
@@ -418,6 +440,9 @@ options = ClaudeAgentOptions(
 
 **Writer/Reviewer pattern:**
 
+<div class="columns">
+<div class="column">
+
 ```text
   Writer Agent ---> Reviewer Agent
        ^                  |
@@ -426,11 +451,19 @@ options = ClaudeAgentOptions(
          Loop until approved
 ```
 
+</div>
+<div class="column">
+
 - **Writer** generates code with full tools
 - **Reviewer** checks quality, security, tests
 - This is the **evaluator-optimizer** applied to code generation
 
+</div>
+</div>
+
 <!-- vertical -->
+
+<!-- .slide: class="dense" -->
 
 ## Message Passing Between Agents
 
@@ -501,6 +534,8 @@ Agents are harder to test than deterministic code. Four approaches:
 
 <!-- vertical -->
 
+<!-- .slide: class="dense" -->
+
 ## Exercise 1: Build an Agent (30 min)
 
 Choose **one** of the 6 patterns and implement it with the Claude Agent SDK:
@@ -536,6 +571,8 @@ Build an agent that classifies input as "bug report," "feature request," or "que
 ---
 
 # Next Week Preview
+
+<!-- vertical -->
 
 ## Week 13: AI Security & Code Quality
 

@@ -286,6 +286,8 @@ Each phase has a different **mental mode** and **Claude Code usage pattern**.
 
 <!-- vertical -->
 
+<!-- .slide: class="dense" -->
+
 ## Phase 1: EXPLORE
 
 **Goal:** Understand the problem and existing code before changing anything.
@@ -563,6 +565,10 @@ In W07 you learned Scrum artifacts. TDD is **how you verify them**:
 | Code review / PR | Tests prove criteria met |
 | Definition of Done | All criteria have passing tests |
 
+<!-- vertical -->
+
+## TDD Meets Scrum: Closing the Loop (cont.)
+
 **Inside a sprint:**
 
 ```text
@@ -643,6 +649,10 @@ The quality of your GitHub Issues determines the quality of your tests.
 |  | ☐ Search by email returns exact match |
 |  | ☐ Empty query returns all users |
 |  | ☐ No results shows "No users found" |
+
+<!-- vertical -->
+
+## GitHub Issues as Testable Specifications (cont.)
 
 **Each checkbox becomes a test:**
 
@@ -1045,7 +1055,10 @@ These biases are well-documented. You must mitigate them for reliable evaluation
 3. **Few-shot examples** -- 3-5 examples of good/bad output with scores
 4. **Position swapping** -- swap order in comparisons, average results
 
-<!-- vertical --> 
+<!-- vertical -->
+
+## Mitigation Strategies & Validation (cont.)
+
 **Validate with human labels:**
 
 Build a set of **30-50 human-labeled examples**. Run your judge on the same set.

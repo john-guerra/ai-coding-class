@@ -243,6 +243,8 @@ All three get **concatenated into one window**. The model doesn't truly separate
 
 ---
 
+<!-- .slide: class="dense" -->
+
 ## Memory: The CLAUDE.md Hierarchy
 
 <pre class="mermaid">

@@ -110,17 +110,26 @@ People lie to be nice.
 
 ## Bad Questions vs Good Questions
 
+<div class="columns">
+<div class="column">
+
 **Bad (opinion-based, future-oriented):**
 
 - "Would you use an app that does X?"
 - "Do you think this is a good idea?"
 - "How much would you pay for this?"
 
+</div>
+<div class="column">
+
 **Good (behavior-based, past-oriented):**
 
 - "Tell me about the last time you had this problem..."
 - "What did you do to solve it?"
 - "How much did that cost you (time/money/frustration)?"
+
+</div>
+</div>
 
 <!-- vertical -->
 
@@ -399,7 +408,12 @@ Claude Web offers three levels of customization:
 
 <!-- vertical -->
 
+<!-- .slide: class="dense" -->
+
 ## Best Practices + Project 1
+
+<div class="columns">
+<div class="column">
 
 **Context management tips:**
 
@@ -407,12 +421,18 @@ Claude Web offers three levels of customization:
 - Start new chats when switching topics
 - Use Projects for persistent context (don't re-paste your PRD every time)
 
+</div>
+<div class="column">
+
 **For Project 1, set up a Claude Project with:**
 
 1. Your PRD and user stories
 2. Tech stack decisions (e.g., React, Node, MongoDB)
 3. Custom instructions for your coding conventions
 4. Any research notes from Mom Test interviews
+
+</div>
+</div>
 
 This becomes your AI-powered project hub for the rest of the semester.
 

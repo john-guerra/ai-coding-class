@@ -339,6 +339,8 @@ All URLs have been verified as of January 2026.
 
 ## Week 12: Agent Architectures & SDK
 
+> **Fall 2026:** no Week 12 lecture or quiz (Fall Break). This content was merged into Weeks 13–14; these readings stay here as reference.
+
 ### 📚 Required
 
 **Anthropic Research & Documentation**
@@ -501,7 +503,7 @@ All URLs have been verified as of January 2026.
 | 9 | Claude Code Foundations | Claude Code docs, Skilljar (Intro, Setup, Context), CLAUDE.md, context management |
 | 10 | Claude Code Workflows & Dev Practices | Skilljar (Custom Commands, GitHub), spec-driven development (best-practices, harness design, Böckeler), TDD frameworks, GitHub Actions, CI/CD |
 | 11 | Claude Code Extensibility | Skilljar (MCP, Hooks, SDK), Skills, Hooks, MCP, Sub-agents, Worktrees, Plugins, Willison on hallucinated code |
-| 12 | Agent Architectures & SDK | Building Effective Agents, Agent SDK docs, tool use, multi-agent patterns |
+| 12 | Agent Architectures & SDK (merged into W13–W14) | Building Effective Agents, Agent SDK docs, tool use, multi-agent patterns |
 | 13 | Agent Authority: AI Security & Code Quality | OWASP LLM + Agentic Top 10, OpenClaw, auto mode + red-teaming, Claude Ship/Approvals, Veracode 2026 |
 | 14 | Production & Course Synthesis | Prompt caching, deployment, harness design, RAG, long-running agents |
 

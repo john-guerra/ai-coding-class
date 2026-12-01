@@ -99,8 +99,8 @@ This schedule could be adjusted during the semester depending on the student's p
 | 9 | Nov 2–6 | Claude Code Foundations — **Project 2 due**; Project 3 pairs form |
 | 10 | Nov 9–13 | Claude Code Workflows & Dev Practices — HW4 due; no class Wed Nov 11 |
 | 11 | Nov 16–20 | Claude Code Extensibility |
-| 12 | Nov 23–24 | Agent Architectures & SDK — HW5 due; Fall Break Nov 25–29 |
-| 13 | Nov 30–Dec 4 | AI Security & Code Quality |
+| 12 | Nov 23–24 | No lecture (merged into Weeks 13–14) — HW5 due; Fall Break Nov 25–29 |
+| 13 | Nov 30–Dec 4 | Agent Authority: AI Security & Code Quality |
 | 14 | Dec 7–11 | Production & Course Synthesis |
 | Finals | Dec 14–20 | No class meetings — **Project 3 due** |
 
@@ -152,7 +152,7 @@ Students will complete short, auto-graded quizzes (5-10 questions) on Canvas cov
 - Open for 48 hours after each week's lectures
 - 10 minutes to complete
 - Can be taken twice, higher score counts
-- 14 total quizzes, lowest 2 scores dropped
+- 12 total quizzes, lowest 2 scores dropped
 - Average of best 12 contributes to final grade (10%)
 
 ## 3.5 Participation
@@ -334,7 +334,7 @@ Five assignments scaffold toward project success. Each is worth 5% of the final 
 
 ## Weekly Quizzes (10%)
 
-Weekly concept quizzes on Canvas verify understanding of course material. Topics include LLM fundamentals, prompt engineering, TDD principles, CI/CD workflows, agent architectures, AI security, and evaluation methodology. 13 quizzes total (Weeks 2–14), lowest 2 dropped.
+Weekly concept quizzes on Canvas verify understanding of course material. Topics include LLM fundamentals, prompt engineering, TDD principles, CI/CD workflows, agent architectures, AI security, and evaluation methodology. 12 quizzes total (Weeks 2–11, 13, 14), lowest 2 dropped.
 
 ## LLM Fundamentals (Week 2)
 

@@ -374,44 +374,51 @@ All URLs have been verified as of January 2026.
 
 ---
 
-## Week 13: AI Security & Code Quality
+## Week 13: Agent Authority: AI Security & Code Quality
+
+> **Fall 2026 change:** Week 12 (Agent Architectures & SDK) ran into Fall Break and was merged into Weeks 13–14. Week 13 now centers on agents acting with authority: prompt injection, excessive agency, the auto-mode classifier, and agents that approve code. The Week 13 quiz is post-class: these readings and the lecture are both fair game.
 
 ### 📚 Required
 
-**Security of AI-Generated Code**
+**Risks: prompt injection & excessive agency**
 | Resource | Description | URL |
 |----------|-------------|-----|
-| OWASP Top 10 | Security best practices for web applications | https://owasp.org/www-project-top-ten/ |
-| OWASP Top 10 for LLM Applications | LLM-specific security risks | https://genai.owasp.org |
-| OpenSSF AI Code Security Guide | Security-focused rules for AI coding assistants | https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions |
-| Define Success Criteria | Building measurable success metrics for evals | https://platform.claude.com/docs/en/test-and-evaluate/define-success |
+| OWASP Top 10 for LLM Applications 2026 | The 2026 list (Excessive Agency is now LLM03) | https://genai.owasp.org/home/resources/owasp-genai-llm-top-10-2026/ |
+| OWASP Top 10 for Agentic Applications | Launch post for the agentic-AI risk list (Dec 2025) | https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai |
+| OpenClaw: AI Supply Chain Risk (Unit 42) | Malicious skills in an always-on agent's marketplace | https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/ |
 
-**Evaluation & Safety**
+**Defenses: the classifier and agents that approve code**
 | Resource | Description | URL |
 |----------|-------------|-----|
-| Demystifying Evals for AI Agents | Three grader types, pass@k metrics, practical guidance | https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents |
-| Claude Code Auto Mode | Two-layer defense architecture for agent safety | https://www.anthropic.com/engineering/claude-code-auto-mode |
-| Claude Code in GitHub Actions | Running Claude Code in CI for automated PR review | https://code.claude.com/docs/en/github-actions |
+| Claude Code Auto Mode | How the transcript classifier decides what to allow | https://www.anthropic.com/engineering/claude-code-auto-mode |
+| Red-Teaming Auto Mode | What the classifier misses, and why | https://alignment.anthropic.com/2026/red-teaming-auto-mode/ |
+| Claude Ship (docs) | PR Steward, Approvals and Code Review: agents that fix, approve and merge PRs | https://code.claude.com/docs/en/claude-ship |
+| Claude Approvals (docs) | The `.claude/approvals.yml` policy file | https://code.claude.com/docs/en/approvals |
+
+**The data**
+| Resource | Description | URL |
+|----------|-------------|-----|
+| Veracode 2026 GenAI Code Security Report | Pass rate rose from 56% to 62% | https://veracode.com/press-release/veracode-finds-first-meaningful-gain-in-ai-code-security-since-2025-as-average-pass-rate-hits-62 |
 
 ### 📖 Recommended
 
 | Resource | Description | URL |
 |----------|-------------|-----|
-| Eval Awareness in BrowseComp | Model reverse-engineered its own benchmark | https://www.anthropic.com/engineering/eval-awareness-browsecomp |
-| Designing AI-Resistant Evaluations | Claude matched human performance; assessment design lessons | https://www.anthropic.com/engineering/AI-resistant-technical-evaluations |
-| Infrastructure Noise in Agentic Evals | Infrastructure config exceeds model leaderboard gaps | https://www.anthropic.com/engineering/infrastructure-noise |
-| Reduce Hallucinations | Verification strategies and guardrails | https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations |
-| When to Trust AI-Generated Code (Graphite) | Guidelines for code trust | https://graphite.com/guides/when-to-trust-ai-code |
+| Compaction summaries as user messages (preprint, not peer reviewed) | Why an agent's own summary can pass as the user's words | https://arxiv.org/abs/2611.32194 |
+| Mitigating Prompt Injection (Anthropic) | How Anthropic defends browser and computer-use agents | https://www.anthropic.com/research/prompt-injection-defenses |
+| PR Steward security | What an agent that fixes your PRs can and cannot do | https://code.claude.com/docs/en/pr-steward-security |
+| OpenClaw exposed instances (Censys) | Internet scan of exposed OpenClaw gateways | https://censys.com/?p=3946 |
+| OpenSSF AI Code Security Guide | Security-focused rules for AI coding assistants | https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions |
+| Slopsquatting (Socket) | Hallucinated package names as a supply-chain risk | https://socket.dev/glossary/slopsquatting.md |
+| Demystifying Evals for AI Agents | Grader types, pass@k vs pass^k | https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents |
 
 #### 📄 Reference
 
-**AI Code Quality Research**
 | Resource | URL |
 |----------|-----|
-| Veracode AI Security Analysis | https://www.veracode.com/blog/ai-generated-code-security-risks/ |
+| OWASP Top 10 (web) | https://owasp.org/www-project-top-ten/ |
+| Package hallucinations (USENIX Security 2025) | https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen |
 | Cybersecurity Risks of AI-Generated Code (Georgetown CSET) | https://cset.georgetown.edu/publication/cybersecurity-risks-of-ai-generated-code/ |
-| GitHub Copilot Research | https://github.blog/news-insights/research/does-github-copilot-improve-code-quality-heres-what-the-data-says/ |
-| HumanEval Pro (ACL 2025) | https://aclanthology.org/2025.findings-acl.686/ |
 
 ---
 
@@ -495,7 +502,7 @@ All URLs have been verified as of January 2026.
 | 10 | Claude Code Workflows & Dev Practices | Skilljar (Custom Commands, GitHub), spec-driven development (best-practices, harness design, Böckeler), TDD frameworks, GitHub Actions, CI/CD |
 | 11 | Claude Code Extensibility | Skilljar (MCP, Hooks, SDK), Skills, Hooks, MCP, Sub-agents, Worktrees, Plugins, Willison on hallucinated code |
 | 12 | Agent Architectures & SDK | Building Effective Agents, Agent SDK docs, tool use, multi-agent patterns |
-| 13 | AI Security & Code Quality | OWASP, OpenSSF guide, eval frameworks, AI code review, agent safety |
+| 13 | Agent Authority: AI Security & Code Quality | OWASP LLM + Agentic Top 10, OpenClaw, auto mode + red-teaming, Claude Ship/Approvals, Veracode 2026 |
 | 14 | Production & Course Synthesis | Prompt caching, deployment, harness design, RAG, long-running agents |
 
 ---

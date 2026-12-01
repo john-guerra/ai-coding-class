@@ -1069,6 +1069,14 @@ A guard that blocks an attack "most of the time" is measured by pass^k: the atta
 You ship it, you own it
 
 <!-- vertical -->
+
+## Responsibility doesn't transfer to the agent
+
+- ACM/IEEE-CS *Software Engineering Code of Ethics*, 1.01: "Accept full responsibility for their own work"
+- When an agent writes, approves, or merges code under your name, **you** are the author of record: bugs, vulnerabilities, license violations
+- "The AI wrote it" is not a defense; neither is "Claude approved it"
+
+<!-- vertical -->
 <!-- .slide: class="dense" -->
 
 ## Three Lenses on AI

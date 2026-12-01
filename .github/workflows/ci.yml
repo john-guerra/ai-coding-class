@@ -14,7 +14,7 @@ concurrency:
 jobs:
   slides:
     name: Build slides & run slide tests (title + overflow)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # pinned: Playwright 1.58 has no Chromium build for ubuntu-26.04 (ubuntu-latest since late 2026)
     defaults:
       run:
         working-directory: slides

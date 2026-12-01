@@ -1037,3 +1037,74 @@ Now you know: **it is, when you do it right.**
 Good luck with your demos and final submissions.
 
 Build something you're proud of.
+
+---
+
+# Optional: Who Pays, and Who's in Charge?
+
+> Further material. Cover it if time allows.
+
+<!-- vertical -->
+<!-- .slide: class="dense" -->
+
+## Empire of AI and Your Career
+
+Karen Hao (*Empire of AI*, 2025): AI companies check off the features of empire.
+
+- **Claim resources** that aren't theirs: data, writing, code
+- **Exploit labor**: e.g., data labelers in Kenya filtering toxic content for about $2 an hour
+- **Control knowledge production**: research moves from universities into companies
+- **Sell a race and a civilizing mission**: "AGI will benefit all of humanity"
+
+**Early-career signal:** workers aged 22–25 in highly AI-exposed jobs are about **19%** below their expected employment (June 2026), driven mostly by **less hiring**, not layoffs (Stanford Digital Economy Lab, Aug 2026).
+
+> Hao: this direction is "not inevitable. It's the product of human decisions."
+
+<!-- vertical -->
+<!-- .slide: class="dense" -->
+
+## The Footprint of a Prompt
+
+Google's figures for a **median Gemini text prompt** (Aug 2025):
+
+| Energy | Water | Emissions |
+| --- | --- | --- |
+| 0.24 Wh | 0.26 mL | 0.03 g CO₂e |
+
+**Read the fine print:**
+- A median chat prompt, not a long agentic session or a reasoning model
+- Total query volume not disclosed, so total demand can't be estimated
+- Not verified by an independent third party
+
+**Exercise:** estimate the footprint of one P3 Claude Code session. How many requests? How many tokens? What would you cut?
+
+<small>Sources: [Google Cloud blog](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference) · [MIT Technology Review](https://www.technologyreview.com/2025/08/21/1122288/google.gemini.ai.energy/)</small>
+
+<!-- vertical -->
+<!-- .slide: class="dense" -->
+
+## Persistent Agents: Already Here
+
+Always-on assistants with memory, schedules, and access to your mail, calendar, and messages now act **in your name**.
+
+- **Harari:** "AI is not a tool. It's an agent."
+- **DeepMind (2024):** more autonomy, more risk of actions misaligned with the user; assistants must preserve the user's autonomy
+- **OpenClaw (2026):** a viral open-source personal agent. Reported: skills that exfiltrated data, an exposed agent database, an agent that made a dating profile on its own
+
+**Discuss:** what may an agent do for you without asking? What should always need your yes? Who is accountable when it acts?
+
+<small>Sources: [Google DeepMind](https://deepmind.google/blog/the-ethics-of-advanced-ai-assistants/) · [OpenClaw (Wikipedia)](https://en.wikipedia.org/wiki/OpenClaw)</small>
+
+<!-- vertical -->
+<!-- .slide: class="dense" -->
+
+## Optional Readings & Videos
+
+| Resource | URL |
+| ---------- | ----- |
+| Karen Hao: why AI companies are modern-day empires (The Diplomat, 2025) | [thediplomat.com](https://sv7.thediplomat.com/2025/06/why-ai-companies-are-modern-day-empires) |
+| Kate Crawford: "Mapping Empires" talk, with video (Long Now, Nov 2025) | [longnow.org](https://longnow.org/talks/02025-crawford/) |
+| Canaries in the Coal Mine, Aug 2026 update (Stanford Digital Economy Lab) | [digitaleconomy.stanford.edu](https://digitaleconomy.stanford.edu/news/canariesaug26/) |
+| How much energy does Google's AI use? (Google, 2025) | [cloud.google.com](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference) |
+| The Ethics of Advanced AI Assistants (Google DeepMind, 2024) | [deepmind.google](https://deepmind.google/blog/the-ethics-of-advanced-ai-assistants/) |
+| Casey Fiesler: AI ethics videos for reflection | [caseyfiesler.com](https://caseyfiesler.com/) |

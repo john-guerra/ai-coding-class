@@ -742,3 +742,80 @@ Design a 5-task eval suite for one feature in your P3:
 | Designing AI-Resistant Evaluations | [anthropic.com/engineering/AI-resistant-technical-evaluations](https://www.anthropic.com/engineering/AI-resistant-technical-evaluations) |
 | Georgetown CSET: Cybersecurity Risks | [cset.georgetown.edu/publication/cybersecurity-risks-of-ai-generated-code](https://cset.georgetown.edu/publication/cybersecurity-risks-of-ai-generated-code/) |
 | Apiiro: 4x Velocity, 10x Vulnerabilities | [apiiro.com/blog/4x-velocity-10x-vulnerabilities](https://apiiro.com/blog/4x-velocity-10x-vulnerabilities-ai-coding-assistants-are-shipping-more-risks/) |
+
+---
+
+# Optional: Ethics Beyond Compliance
+
+> Further material. Cover it if time allows.
+
+<!-- vertical -->
+<!-- .slide: class="dense" -->
+
+## Three Lenses on AI
+
+| Lens | Core idea | Ask of your code |
+| --- | --- | --- |
+| **Extraction** (Crawford, *Atlas of AI*, 2021) | "Neither artificial nor intelligent": mines, labor, data. Talk about **power** | Whose work trained it? What did it cost? |
+| **Empire** (Hao, *Empire of AI*, 2025) | Claim others' resources, exploit labor, control knowledge | Who benefits from the commons you use? |
+| **Networks** (Harari, *Nexus*, 2024) | "AI is not a tool. It's an agent." Systems stay honest via **self-correcting mechanisms** | Tests, review, CI, evals *are* yours |
+
+**The rest of this week is the *how*. These lenses are the *why*.**
+
+<!-- vertical -->
+<!-- .slide: class="dense" -->
+
+## AI Slop: Own What You Generate
+
+- **Workslop** -- AI output that "appears polished but lacks real substance." 40% of 1,150 U.S. desk workers received some in the past month; each case cost ~2 hours (Stanford Social Media Lab + BetterUp, HBR, Sept 2025)
+- **Dark flow** -- vibe coding feels like flow but can be the gambling kind. Developers in METR's study felt ~20% faster and measured ~19% slower (Rachel Thomas, fast.ai, Jan 2026)
+- **Skill formation** -- in Anthropic's RCT (52 devs), AI users scored **50% vs 67%** on a follow-up quiz; those who asked conceptual questions kept learning (Jan 2026)
+
+> Never ship what you can't explain. Slop is a choice, not a model property.
+
+<!-- vertical -->
+<!-- .slide: class="dense" -->
+
+## Legal Update (2025–2026)
+
+**Doe v. GitHub, Ninth Circuit (Sept 16, 2026):**
+- Affirmed dismissal of the DMCA §1202(b) claim: output that never carried license/author info didn't "remove" it
+- Did **not** decide whether similar output infringes copyright
+- Open-source license (contract) claims reportedly still pending in district court
+
+**U.S. Copyright Office, Part 2: Copyrightability (Jan 2025):** human creative contribution is still what makes a work protectable.
+
+**Takeaway:** treat matching generated code like any copied code. Check the license, keep the notices.
+
+<small>Sources: [Heather Meeker on the Ninth Circuit ruling](https://heathermeeker.com/2026/09/17/landmark-decision-in-doe-v-github-ai-court-battle/) (commentary, not legal advice) · [Copyright Office, Part 2](https://copyright.gov/newsnet/2025/1060.html)</small>
+
+<!-- vertical -->
+<!-- .slide: class="dense" -->
+
+## Activity: Black Mirror Writers' Room
+
+Casey Fiesler's speculative-ethics exercise (Klassen & Fiesler, SIGCSE 2022), adapted to AI coding:
+
+1. In groups, pick a technology: your P3 app, a vibe-coding platform, or an always-on personal agent
+2. Ask: where could it go in 5 years? Who gets hurt? Whose story shows it best?
+3. Write a Netflix-style episode blurb (title + 3 sentences)
+4. Write the **Light Mirror**: which gate, review, or design choice prevents that episode?
+5. Debrief as a class
+
+<small>Sources: [Klassen & Fiesler, SIGCSE 2022](https://cmci.colorado.edu/~cafi5706/SIGCSE2022_BlackMirror.pdf) · [Exercise page and slides](https://www.internetruleslab.com/black-mirror-writers-room) -- Internet Rules Lab</small>
+
+<!-- vertical -->
+<!-- .slide: class="dense" -->
+
+## Optional Readings
+
+| Resource | URL |
+| ---------- | ----- |
+| Crawford: "Stop talking about AI ethics. It's time to talk about power" (MIT Tech Review, 2021) | [technologyreview.com](https://www.technologyreview.com/2021/04/23/1023549/kate-crawford-atlas-of-ai-review/) |
+| Harari on *Nexus*: "AI will take over human systems from within" (Noema, 2024) | [noemamag.com](https://www.noemamag.com/al-will-take-over-human-systems-from-within) |
+| Workslop study coverage (Axios, 2025) | [axios.com](https://www.axios.com/2025/09/24/ai-workslop-workplace-efficiency-study) |
+| Rachel Thomas: Breaking the Spell of Vibe Coding (fast.ai, 2026) | [fast.ai](https://fast.ai/posts/2026-01-28-dark-flow) |
+| How AI assistance impacts coding skill formation (Anthropic, 2026) | [anthropic.com](https://www.anthropic.com/research/AI-assistance-coding-skills) |
+| Crawford & Joler: Anatomy of an AI System (2018) | [anatomyof.ai](https://anatomyof.ai/) |
+| Casey Fiesler: AI ethics videos and teaching resources | [caseyfiesler.com](https://caseyfiesler.com/) |
+| Internet Rules Lab: responsible computing resources | [internetruleslab.com](https://www.internetruleslab.com/responsible-computing) |
